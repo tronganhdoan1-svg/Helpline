@@ -1,8 +1,7 @@
-<header>
-    <p>Helpline</p>
-    <h1>Your Sessions</h1>
-    <p>A little more awareness. A little more you.</p>
-</header>
+{% set page_title = "Helpline" %}
+{% set page_description = "Wellness app Helpline. We're here to help you to deal with your burnout, be free of distractors." %}
+{% include "head.html" %}
+{% include "header.html" %}
 <div>
     <p>Recent sessions</p>
     <select name="time" id="time">
@@ -36,3 +35,4 @@
         <p>Stopped on your own</p>
     </div>
 </div>
+{% include "footer.html" %}

@@ -1,0 +1,25 @@
+{% set page_title = "Become a member" %}
+{% set page_description = "Register as a member of Helpline." %}
+{% include "head.html" %}
+{% include "header.html" %}
+<main>
+  <h1>We'll help you overcome your distractors</h1>
+
+  <form action="/process-session" method="post">
+    <label>The app that has been distracting you:
+      <input type="text" name="app" required>
+    </label><br><br>
+
+    <label for="duration">How long do you need, {{ session.get("firstName") }}?</label>
+    <select id="duration" name="duration">
+        <option value="5 mins">5 minutes</option>
+        <option value="10 mins">10 minutes</option>
+        <option value="15 mins">15 minutes</option>
+        <option value="20 mins">20 minutes</option>
+    </select><br><br>
+
+    <p><input type="submit" value="Start Break"></p>
+
+  </form>
+</main>
+{% include "footer.html" %}

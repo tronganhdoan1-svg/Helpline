@@ -1,0 +1,33 @@
+{% set page_title = "Become a member" %}
+{% set page_description = "Register as a member of Helpline." %}
+{% include "head.html" %}
+{% include "header.html" %}
+<main>
+  <h1>Welcome, we are here for you.</h1>
+
+  <form action="/signup" method="post">
+    <label>First name:
+      <input type="text" name="firstName" required>
+    </label><br><br>
+
+    <label>Last name:
+      <input type="text" name="lastName" required>
+    </label><br><br>
+
+    <label>Date of birth:
+      <input type="date" name="DOB" required>
+    </label><br><br>
+
+    <label>Profession:
+      <input type="text" name="profession">
+    </label><br><br>
+
+    <label>Bedtime:
+      <input type="time" name="bedtime">
+    </label><br><br>
+
+    <p><input type="submit" value="Register"></p>
+
+  </form>
+</main>
+{% include "footer.html" %}
