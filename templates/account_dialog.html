@@ -1,0 +1,44 @@
+{# Signup + signin popup. Opened by #account-open (see static/js/main.js).
+   If the URL has ?account_error=... (wrong password, email taken), it opens by itself
+   with that message. `account_error` comes from main.py. #}
+<dialog id="account-dialog" aria-labelledby="account-title" {% if account_error %}open{% endif %}>
+    <form method="dialog">
+        <button type="submit" aria-label="Close">×</button>
+    </form>
+
+    <h2 id="account-title">Keep your space on every device</h2>
+    <p>You stay anonymous. Your email is only used to sign in. You keep your nickname, {{ me.nickname }}, and everything you've saved.</p>
+
+    {% if account_error %}
+    <p role="alert">{{ account_error }}</p>
+    {% endif %}
+
+    <section aria-labelledby="signup-title">
+        <h3 id="signup-title">New here? Save your space</h3>
+        <form action="/signup" method="post">
+            <label>Email
+                <input type="email" name="email" autocomplete="email" required>
+            </label>
+            <label>Password (at least 8 characters)
+                <input type="password" name="password" minlength="8" autocomplete="new-password" required>
+            </label>
+            <label>Date of birth (optional)
+                <input type="date" name="DOB">
+            </label>
+            <button type="submit">Save my space</button>
+        </form>
+    </section>
+
+    <section aria-labelledby="signin-title">
+        <h3 id="signin-title">Already saved? Sign in</h3>
+        <form action="/signin" method="post">
+            <label>Email
+                <input type="email" name="email" autocomplete="email" required>
+            </label>
+            <label>Password
+                <input type="password" name="password" autocomplete="current-password" required>
+            </label>
+            <button type="submit">Sign in</button>
+        </form>
+    </section>
+</dialog>

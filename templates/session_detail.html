@@ -1,0 +1,32 @@
+{% include "head.html" %}
+{% include "header.html" %}
+<main>
+    <p><a href="/sessions">Back to your sessions</a></p>
+    <h1>{{ s.app }}</h1>
+    <p class="status">{{ s.status }}</p>
+
+    <section class="session-facts" aria-label="Session details">
+        <p>Started: {{ s.start_text }}</p>
+        <p>Plan: {{ s.planned_minutes }} minutes, until {{ s.planned_end_text }}</p>
+        <p>Used: {{ s.used_minutes }} minutes{% if s.active %} so far{% endif %}</p>
+        {% if bedtime %}
+            {% if s.past_bedtime %}
+            <p>Bedtime: Past your bedtime</p>
+            {% else %}
+            <p>Bedtime: Before your bedtime</p>
+            {% endif %}
+        {% endif %}
+    </section>
+
+    {% if s.active %}
+        {% if s.plan_over %}
+        <p class="plan-over" role="alert">Your {{ s.planned_minutes }} minutes are up. This is a good moment to close {{ s.app }}.</p>
+        {% else %}
+        <p class="hint">Reload this page to check if your plan is up.</p>
+        {% endif %}
+        <form action="/sessions/{{ s.sID }}/end" method="POST">
+            <input type="submit" value="I'm done with {{ s.app }}">
+        </form>
+    {% endif %}
+</main>
+{% include "footer.html" %}

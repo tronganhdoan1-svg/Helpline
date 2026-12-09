@@ -1,10 +1,8 @@
 import mysql.connector
 import os
+import random
 from dotenv import load_dotenv
-from flask import Flask, render_template, request, redirect
-
-
-app = Flask(__name__)
+from flask import Flask, session, request, render_template, url_for, redirect
 
 load_dotenv()
 
@@ -12,7 +10,10 @@ app = Flask(__name__)
 
 app.config['SECRET_KEY'] = os.getenv('SECRET_KEY')
 
-# connect database
+
+# ---------- database ----------
+# The connection settings are the same for every route, so they live in one function.
+
 def get_connection():
     return mysql.connector.connect(
         host=os.getenv('MYSQL_HOST'),
@@ -21,53 +22,455 @@ def get_connection():
         database=os.getenv('MYSQL_DB')
     )
 
-# set up routes
-@app.route("/")
-def dashboard():
-        return render_template('index.html')
 
-@app.route("/session")
-def sessions():
-        return render_template('session.html')
+# ---------- nickname ideas for the sign-up form ----------
+
+ADJECTIVES = ["Amazing", "Cozy", "Gentle", "Quiet", "Sunny", "Calm", "Brave", "Soft",
+              "Bright", "Kind", "Sleepy", "Mellow", "Warm", "Dreamy", "Steady", "Lucky"]
+NOUNS = ["Apple", "Meadow", "River", "Willow", "Pebble", "Cloud", "Fern", "Harbor",
+         "Lantern", "Maple", "Otter", "Sparrow", "Tide", "Clover", "Ember", "Moss"]
+
+
+def random_name():
+    adjective = ADJECTIVES[random.randint(0, len(ADJECTIVES) - 1)]
+    noun = NOUNS[random.randint(0, len(NOUNS) - 1)]
+    return adjective + " " + noun
+
+
+def not_allowed():
+    return render_template("not-allowed.html",
+                           page_title="Please sign in · Helpline",
+                           page_description="Sign in to use this page.")
+
+
+def error_page(message, link_url, link_text):
+    return render_template("error.html",
+                           page_title="Something went wrong · Helpline",
+                           page_description=message,
+                           message=message, link_url=link_url, link_text=link_text)
+
+
+# ---------- home ----------
+
+@app.route("/")
+def home():
+    nickname = ""
+    if "pID" in session:
+        nickname = session["nickname"]
+
+    return render_template("index.html",
+                           page_title="Helpline",
+                           page_description="Wellness app Helpline. We're here to help you deal with burnout and be free of distractors.",
+                           active="home",
+                           nickname=nickname)
+
+
+# ---------- account: sign up, sign in, log out ----------
+
+@app.route("/account")
+def account():
+    return render_template("account.html",
+                           page_title="Sign in or sign up · Helpline",
+                           page_description="Save your Helpline space with an email and a nickname.",
+                           suggested_name=random_name())
+
+
+@app.route("/signup", methods=["POST"])
+def signup():
+    nickname = request.form.get('nickname')
+    email = request.form.get('email')
+    password = request.form.get('password')
+    DOB = request.form.get('DOB')
+    if DOB == "":
+        DOB = None
+
+    conn = get_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    # Is the email already used?
+    cursor.execute('''
+        SELECT `pID` FROM `Person`
+        WHERE `email` = %s
+        ''', (email,))
+    row = cursor.fetchone()
+
+    if row:
+        cursor.close()
+        conn.close()
+        return error_page("That email already has an account. Try signing in instead.",
+                          "/account", "Back to sign in")
+
+    cursor.execute('''
+        INSERT INTO `Person` (nickname, email, password, DOB)
+        VALUES (%s, %s, %s, %s)
+        ''', (nickname, email, password, DOB))
+    conn.commit()
+
+    # Read the new row back so we know its pID
+    cursor.execute('''
+        SELECT `pID`, `nickname`, `email` FROM `Person`
+        WHERE `email` = %s
+        ''', (email,))
+    row = cursor.fetchone()
+
+    cursor.close()
+    conn.close()
+
+    session["pID"] = row["pID"]
+    session["nickname"] = row["nickname"]
+    session["email"] = row["email"]
+    return redirect(url_for('home'))
+
+
+@app.route("/signin", methods=["POST"])
+def signin():
+    email = request.form.get('email')
+    password = request.form.get('password')
+
+    conn = get_connection()
+    cursor = conn.cursor(dictionary=True)
+    cursor.execute('''
+        SELECT `pID`, `nickname`, `email` FROM `Person`
+        WHERE `email` = %s AND `password` = %s
+        ''', (email, password))
+    row = cursor.fetchone()
+
+    cursor.close()
+    conn.close()
+
+    if row:
+        session["pID"] = row["pID"]
+        session["nickname"] = row["nickname"]
+        session["email"] = row["email"]
+        return redirect(url_for('home'))
+    else:
+        return error_page("That email and password don't match.", "/account", "Back to sign in")
+
+
+@app.route("/logout")
+def logout():
+    session.clear()
+    return redirect(url_for('home'))
+
+
+# ---------- journal ----------
 
 @app.route("/journal")
 def journal():
-        return render_template('journal.html')
+    if "pID" not in session:
+        return not_allowed()
+
+    conn = get_connection()
+    cursor = conn.cursor(dictionary=True)
+    cursor.execute('''
+        SELECT `body`, DATE_FORMAT(`created_at`, '%a %b %e, %l:%i %p') AS created_text
+        FROM `JournalEntry`
+        WHERE `pID` = %s
+        ORDER BY `created_at` DESC
+        ''', (session["pID"],))
+    entries = cursor.fetchall()
+
+    cursor.close()
+    conn.close()
+
+    return render_template("journal.html",
+                           page_title="Journal · Helpline",
+                           page_description="An anonymous journal. Put down what you're carrying.",
+                           active="journal",
+                           nickname=session["nickname"],
+                           entries=entries)
+
+
+@app.route("/process-journal", methods=["POST"])
+def process_journal():
+    if "pID" not in session:
+        return not_allowed()
+
+    body = request.form.get('body')
+
+    conn = get_connection()
+    cursor = conn.cursor()
+    cursor.execute('''
+        INSERT INTO `JournalEntry` (pID, body)
+        VALUES (%s, %s)
+        ''', (session["pID"], body))
+    conn.commit()
+
+    cursor.close()
+    conn.close()
+
+    return redirect(url_for('journal'))
+
+
+# ---------- app sessions ----------
+# An app session is a stretch of time spent in a distracting app (TikTok, YouTube...),
+# started with a plan ("15 minutes") and ended by the user. Bedtime from the profile
+# is the second plan every session is checked against.
+#
+# MySQL does the time math in the SELECT (see SESSION_COLUMNS):
+#   used_minutes     minutes from start to end (or to now, if still going)
+#   start_text       start time written out, e.g. "Tue Dec 8, 7:42 PM"
+#   planned_end_text when the plan runs out, e.g. "7:57 PM"
+#   start_clock      start time as "HH:MM", to compare with bedtime
+#   end_clock        end time (or now) as "HH:MM"
+#   plan_over        1 if the planned time has passed, 0 if not
+# MySQL functions used: DATE_FORMAT, TIMESTAMPDIFF, IFNULL, NOW, INTERVAL
+# https://dev.mysql.com/doc/refman/8.4/en/date-and-time-functions.html
+
+SESSION_COLUMNS = '''
+    `sID`, `app`, `planned_minutes`, `end`,
+    TIMESTAMPDIFF(MINUTE, `start`, IFNULL(`end`, NOW())) AS used_minutes,
+    DATE_FORMAT(`start`, '%a %b %e, %l:%i %p') AS start_text,
+    DATE_FORMAT(`start` + INTERVAL `planned_minutes` MINUTE, '%l:%i %p') AS planned_end_text,
+    DATE_FORMAT(`start`, '%H:%i') AS start_clock,
+    DATE_FORMAT(IFNULL(`end`, NOW()), '%H:%i') AS end_clock,
+    NOW() >= `start` + INTERVAL `planned_minutes` MINUTE AS plan_over
+'''
+
+WAKE_UP = "06:00"  # guess: anything between bedtime and 6 AM counts as "past bedtime"
+
+
+def get_bedtime():
+    """The signed-in person's bedtime as text like "23:30", or None."""
+    conn = get_connection()
+    cursor = conn.cursor(dictionary=True)
+    cursor.execute('''
+        SELECT `bedtime` FROM `Person`
+        WHERE `pID` = %s
+        ''', (session["pID"],))
+    row = cursor.fetchone()
+
+    cursor.close()
+    conn.close()
+
+    return row["bedtime"]
+
+
+def past_bedtime(clock, bedtime):
+    """True if a "HH:MM" time is after bedtime and before WAKE_UP.
+    "HH:MM" text sorts like time, so plain < and >= work."""
+    if bedtime is None:
+        return False
+    if bedtime > WAKE_UP:
+        # usual case, e.g. bedtime 23:30: late night or early morning
+        return clock >= bedtime or clock < WAKE_UP
+    else:
+        # bedtime after midnight, e.g. 00:30
+        return clock >= bedtime and clock < WAKE_UP
+
+
+def describe(s, bedtime):
+    """Add active, past_bedtime and status to one AppSession row, for the templates."""
+    s["past_bedtime"] = past_bedtime(s["start_clock"], bedtime) or past_bedtime(s["end_clock"], bedtime)
+
+    if s["end"] is None:
+        s["active"] = True
+        s["status"] = "In progress"
+    else:
+        s["active"] = False
+        if s["past_bedtime"]:
+            s["status"] = "Past bedtime"
+        elif s["used_minutes"] > s["planned_minutes"]:
+            s["status"] = "Went over plan"
+        else:
+            s["status"] = "Stayed within plan"
+
+
+@app.route("/sessions")
+def sessions():
+    if "pID" not in session:
+        return not_allowed()
+
+    # How many days back to show: 7, 30, 90 or 365
+    days = request.args.get('range')
+    if days != "30" and days != "90" and days != "365":
+        days = "7"
+
+    bedtime = get_bedtime()
+
+    conn = get_connection()
+    cursor = conn.cursor(dictionary=True)
+    cursor.execute('''
+        SELECT ''' + SESSION_COLUMNS + '''
+        FROM `AppSession`
+        WHERE `pID` = %s AND `start` >= NOW() - INTERVAL %s DAY
+        ORDER BY `start` DESC
+        ''', (session["pID"], days))
+    rows = cursor.fetchall()
+
+    cursor.close()
+    conn.close()
+
+    total_minutes = 0
+    for s in rows:
+        describe(s, bedtime)
+        total_minutes = total_minutes + s["used_minutes"]
+
+    return render_template("session.html",
+                           page_title="Your app sessions · Helpline",
+                           page_description="See how your time in distracting apps compares to your plans and bedtime.",
+                           active="sessions",
+                           nickname=session["nickname"],
+                           sessions=rows,
+                           count=len(rows),
+                           total_minutes=total_minutes,
+                           days=days)
+
+
+@app.route("/sessions/<sID>")
+def session_detail(sID):
+    if "pID" not in session:
+        return not_allowed()
+
+    bedtime = get_bedtime()
+
+    conn = get_connection()
+    cursor = conn.cursor(dictionary=True)
+    cursor.execute('''
+        SELECT ''' + SESSION_COLUMNS + '''
+        FROM `AppSession`
+        WHERE `sID` = %s AND `pID` = %s
+        ''', (sID, session["pID"]))
+    s = cursor.fetchone()
+
+    cursor.close()
+    conn.close()
+
+    if not s:
+        # not theirs, or doesn't exist: same answer either way
+        return error_page("We couldn't find that app session.", "/sessions", "Back to your sessions")
+
+    describe(s, bedtime)
+
+    return render_template("session_detail.html",
+                           page_title=s["app"] + " session · Helpline",
+                           page_description="One app session in Helpline.",
+                           active="sessions",
+                           nickname=session["nickname"],
+                           bedtime=bedtime,
+                           s=s)
+
+
+@app.route("/add")
+def add_session():
+    if "pID" not in session:
+        return not_allowed()
+
+    return render_template("add_session.html",
+                           page_title="Start an app session · Helpline",
+                           page_description="Plan how long you'll spend in a distracting app before you open it.",
+                           active="sessions",
+                           nickname=session["nickname"],
+                           bedtime=get_bedtime())
+
+
+@app.route("/process-session", methods=["POST"])
+def process_session():
+    if "pID" not in session:
+        return not_allowed()
+
+    app_name = request.form.get('app')
+    planned = request.form.get('duration')
+
+    conn = get_connection()
+    cursor = conn.cursor(dictionary=True)
+    cursor.execute('''
+        INSERT INTO `AppSession` (pID, app, planned_minutes)
+        VALUES (%s, %s, %s)
+        ''', (session["pID"], app_name, planned))
+    conn.commit()
+
+    # The newest session for this person is the one we just added
+    cursor.execute('''
+        SELECT `sID` FROM `AppSession`
+        WHERE `pID` = %s
+        ORDER BY `sID` DESC
+        ''', (session["pID"],))
+    rows = cursor.fetchall()
+    newest = rows[0]
+
+    cursor.close()
+    conn.close()
+
+    return redirect("/sessions/" + str(newest["sID"]))
+
+
+@app.route("/sessions/<sID>/end", methods=["POST"])
+def end_session(sID):
+    if "pID" not in session:
+        return not_allowed()
+
+    conn = get_connection()
+    cursor = conn.cursor()
+    cursor.execute('''
+        UPDATE `AppSession` SET `end` = NOW()
+        WHERE `sID` = %s AND `pID` = %s AND `end` IS NULL
+        ''', (sID, session["pID"]))
+    conn.commit()
+
+    cursor.close()
+    conn.close()
+
+    return redirect("/sessions/" + sID)
+
+
+# ---------- profile: nickname and bedtime ----------
 
 @app.route("/profile")
 def profile():
-        return render_template('profile.html')
+    if "pID" not in session:
+        return not_allowed()
 
-@app.route("/signup")
-def signup():
-        return render_template('signup.html')
+    return render_template("profile.html",
+                           page_title="Your profile · Helpline",
+                           page_description="Your nickname and bedtime in Helpline.",
+                           active="profile",
+                           nickname=session["nickname"],
+                           email=session["email"],
+                           bedtime=get_bedtime())
 
-@app.route("/process-register", methods=["POST"])
-def process_register():
-    first = request.form["firstName"]
-    last = request.form["lastName"]
-    username = request.form["username"]
-    dob = request.form.get("DOB")
-    profession = request.form.get("profession") or None
-    bedtime = request.form.get("bedtime") or None
 
-    data = get_connection()
-    cur = data.cursor()
-    try:
-        cur.execute(
-            """INSERT INTO Person (firstName, lastName, username, DOB, profession, bedtime)
-               VALUES (%s, %s, %s, %s, %s, %s)""",
-            (first, last, username, dob, profession, bedtime)
-        )
-        data.commit()
-    except mysql.connector.IntegrityError: # Throws exception when there is a duplicate username to avoid conflicts
-        return "That username is taken.", 400
-    finally:
-        cur.close()
-        data.close()
+@app.route("/nickname", methods=["POST"])
+def change_nickname():
+    if "pID" not in session:
+        return not_allowed()
 
-    return redirect("/sesion")
+    nickname = request.form.get('nickname')
 
-@app.route("/add")
-def addSession():
-        return render_template('add_session.html')
+    conn = get_connection()
+    cursor = conn.cursor()
+    cursor.execute('''
+        UPDATE `Person` SET `nickname` = %s
+        WHERE `pID` = %s
+        ''', (nickname, session["pID"]))
+    conn.commit()
+
+    cursor.close()
+    conn.close()
+
+    session["nickname"] = nickname
+    return redirect(url_for('profile'))
+
+
+@app.route("/bedtime", methods=["POST"])
+def set_bedtime():
+    if "pID" not in session:
+        return not_allowed()
+
+    # <input type="time"> sends text like "23:30", or "" when cleared
+    bedtime = request.form.get('bedtime')
+    if bedtime == "":
+        bedtime = None
+
+    conn = get_connection()
+    cursor = conn.cursor()
+    cursor.execute('''
+        UPDATE `Person` SET `bedtime` = %s
+        WHERE `pID` = %s
+        ''', (bedtime, session["pID"]))
+    conn.commit()
+
+    cursor.close()
+    conn.close()
+
+    return redirect(url_for('profile'))

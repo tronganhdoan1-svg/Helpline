@@ -1,42 +1,57 @@
-{% set page_title = "Helpline" %}
-{% set page_description = "Wellness app Helpline. We're here to help you to deal with your burnout, be free of distractors." %}
 {% include "head.html" %}
 {% include "header.html" %}
-<body>
-    <h1>*A QUITE MOMENT FOR YOU </h1>
-    <h2>Good Morning, how are you, really ?</h2>
-    <p>You dont have to have right words. Start wherever you are.</p>
-    <div>
-        <h2>ANONYMOUS JOURNAL</h1>
-            <h3>Put down what you're carrying.</h2>
-                <p>Your words stay with you.</p>
-                <button>-----------</button>
+<main>
+    <section class="intro">
+        <p class="eyebrow"><img src="/static/images/icons/sparkle.svg" alt="" width="16" height="16"> A quiet moment for you</p>
+        <h1>Hello{% if nickname %}, {{ nickname }}{% endif %}.<br><span>How are you, really?</span></h1>
+        <p>You don't have to have the right words. Start wherever you are.</p>
+    </section>
 
-    </div>
+    <section class="featured">
+        <a href="/journal" class="card card-journal">
+            <img src="/static/images/icons/pen.svg" alt="" width="20" height="20">
+            <p class="eyebrow">Anonymous journal</p>
+            <h2>Put down what you're carrying.</h2>
+            <p>Your words stay with you</p>
+            <img src="/static/images/icons/arrow.svg" alt="" width="20" height="20">
+        </a>
+    </section>
 
-    <div> 
-        <h2>ONE-TO-ONE SUPPORT</h2>
-            <h3>Talk to Someone who's here to listen<h3>
-                <p>A private anonymous conversation. No judgement, no advice, unless you ask</p>
-                <button>----FIND A LISTENER----</button>
-    </div>
-    <div>
-        <h2>Manage my sessions</h2>
-        <p>Tiktok . Tue 7:42 PM</p>
-        <p>YouTube Shorts Mon 11:58 PM</p>
-        <a href="session" class="button">View more</a>
-    </div>
-    <div>
-        <h2>Private Space</h2>
-            <p>Write freely. No prompts no pressure</p>
-    </div>
-    <div>
-        <h3>One minute reset</h3>
-            <p>Breath in for 4. Out for 6.</p>
-    </div>
-    <div>
-        <h3>A gentle reminder</h3>
+    <section class="break-bedtime" aria-label="App sessions and bedtime">
+        <a href="/add" class="card">
+            <img src="/static/images/icons/clock.svg" alt="" width="20" height="20">
+            <h3>Open apps on purpose</h3>
+            <p>Plan how long you'll spend in TikTok or YouTube, and see when your time is up.</p>
+            <span>Start an app session <img src="/static/images/icons/arrow.svg" alt="" width="20" height="20"></span>
+        </a>
+
+        <a href="/profile" class="card">
+            <img src="/static/images/icons/moon.svg" alt="" width="20" height="20">
+            <h3>Make room for rest</h3>
+            <p>Choose your bedtime and see which app sessions ran past it.</p>
+            <span>Set my bedtime <img src="/static/images/icons/arrow.svg" alt="" width="20" height="20"></span>
+        </a>
+    </section>
+
+    <section class="small-cards">
+        <a href="/journal" class="card">
+            <img src="/static/images/icons/lock.svg" alt="" width="18" height="18">
+            <h3>Private space</h3>
+            <p>Write freely. No prompts, no pressure.</p>
+            <img src="/static/images/icons/arrow.svg" alt="" width="16" height="16">
+        </a>
+
+        <article class="card">
+            <img src="/static/images/icons/clock.svg" alt="" width="18" height="18">
+            <h3>One-minute reset</h3>
+            <p>Breathe in for four, out for six.</p>
+        </article>
+
+        <article class="card">
+            <img src="/static/images/icons/heart.svg" alt="" width="18" height="18">
+            <h3>A gentle reminder</h3>
             <p>You are allowed to take this slowly.</p>
-    </div>
-</body>
-</html>
+        </article>
+    </section>
+</main>
+{% include "footer.html" %}

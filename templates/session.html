@@ -1,38 +1,38 @@
-{% set page_title = "Helpline" %}
-{% set page_description = "Wellness app Helpline. We're here to help you to deal with your burnout, be free of distractors." %}
 {% include "head.html" %}
 {% include "header.html" %}
-<div>
-    <p>Recent sessions</p>
-    <select name="time" id="time">
-        <option value="week" selected>This week</option>
-        <option value="month">This month</option>
-        <option value="3months">Last 3 months</option>
-        <option value="year">This year</option>
-    </select>
-    <div>
-        <h2>TikTok</h2>
-        <p>Tue 7:42 PM</p>
-        <p>Planned 15 min . Used 17 min</p>
-        <!-- Temporary line -->
-        <p>-------------------------</p> 
-        <p>Stopped at reminder</p>
-    </div>
-    <div>
-        <h2>YouTube Shorts</h2>
-        <p>Mon 11:58 PM</p>
-        <p>Bedtime 11:30 PM . Last screen 11:58 PM</p>
-        <!-- Temporary line -->
-        <p>-------------------------</p> 
-        <p>Past bedtime</p>
-    </div>
-    <div>
-        <h2>TikTok</h2>
-        <p>Mon 2:15 PM</p>
-        <p>Planned 10 min . Used 9 min</p>
-        <!-- Temporary line -->
-        <p>-------------------------</p> 
-        <p>Stopped on your own</p>
-    </div>
-</div>
+<main>
+    <section class="sessions-head">
+        <h1>Your app sessions</h1>
+        <p>Time spent in apps, compared to what you planned.</p>
+        <a href="/add" class="button">Start an app session</a>
+    </section>
+
+    <form method="GET" action="/sessions" class="session-filter">
+        <label for="range">Show</label>
+        <select name="range" id="range">
+            <option value="7" {% if days == "7" %}selected{% endif %}>Last 7 days</option>
+            <option value="30" {% if days == "30" %}selected{% endif %}>Last 30 days</option>
+            <option value="90" {% if days == "90" %}selected{% endif %}>Last 3 months</option>
+            <option value="365" {% if days == "365" %}selected{% endif %}>Last 12 months</option>
+        </select>
+        <input type="submit" value="Update">
+    </form>
+
+    <section class="session-list" aria-labelledby="recent-title">
+        <h2 id="recent-title">Last {{ days }} days</h2>
+        {% if sessions %}
+            <p class="summary">Sessions: {{ count }} · {{ total_minutes }} min in apps</p>
+            {% for s in sessions %}
+            <article class="session-card{% if s.active %} is-active{% endif %}">
+                <h3><a href="/sessions/{{ s.sID }}">{{ s.app }}</a></h3>
+                <p class="time">{{ s.start_text }}</p>
+                <p>Planned {{ s.planned_minutes }} min · Used {{ s.used_minutes }} min</p>
+                <p class="status">{{ s.status }}</p>
+            </article>
+            {% endfor %}
+        {% else %}
+            <p>No app sessions here yet. Start one before you open an app, and it shows up here.</p>
+        {% endif %}
+    </section>
+</main>
 {% include "footer.html" %}

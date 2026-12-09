@@ -1,0 +1,7 @@
+{# One app session in a list. Expects `s` from describe() in main.py. #}
+<article class="session-card{% if s.active %} is-active{% endif %}">
+    <h2><a href="/sessions/{{ s.sID }}">{{ s.app }}</a></h2>
+    <p class="time"><time datetime="{{ s.start.isoformat() }}">{{ s.start|day_clock }}</time></p>
+    <p>Planned {{ s.planned_minutes }} min · Used {{ s.used_minutes }} min</p>
+    <p class="status">{{ s.status }}</p>
+</article>

@@ -1,18 +1,47 @@
-<header>
-    <img src="/static/favicon.ico" class="logo" alt="IMM News Network logo" width="120">
-    <nav>
+<!-- Pages pass `active` (home, journal, sessions, profile) so the nav marks the current page,
+     and `nickname` when someone is signed in. -->
+<header class="topbar">
+    <button type="button" id="menu-open" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+        <img src="/static/images/icons/menu.svg" alt="" width="20" height="20">
+    </button>
+    <p>Your space is private</p>
+    <p class="anon-badge">You're anonymous</p>
+    <button type="button" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false">
+        <img src="/static/images/icons/moon.svg" alt="" width="18" height="18">
+    </button>
+</header>
+
+<aside id="sidebar" class="sidebar">
+    <div class="brand">
+        <img src="/static/images/logo.png" alt="Helpline sprout logo" width="28" height="28">
+        <span>Helpline</span>
+        <button type="button" id="menu-close" aria-label="Close navigation">
+            <img src="/static/images/icons/close.svg" alt="" width="20" height="20">
+        </button>
+    </div>
+
+    <nav aria-label="Main">
         <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="/about">About</a></li>
-            <li><a href="/contact">Contact</a></li>
-            {% if session.get("logged_in") %}
-                {% if session.get("role") == 1 %}<li><a href="/admin">Admin</a></li>{% endif %}
-                <li><a href="/logout">Logout ({{ session.get("username") }})</a></li>
-            {% else %}
-                <li><a href="/login">Login</a></li>
-                <li><a href="/register">Register</a></li>
-            {% endif %}
+            <li><a href="/" {% if active == "home" %}aria-current="page"{% endif %}><img src="/static/images/icons/home.svg" alt="" width="19" height="19"> Home</a></li>
+            <li><a href="/journal" {% if active == "journal" %}aria-current="page"{% endif %}><img src="/static/images/icons/book.svg" alt="" width="19" height="19"> Journal</a></li>
+            <li><a href="/journal"><img src="/static/images/icons/lock.svg" alt="" width="19" height="19"> Private Space</a></li>
+            <li><a href="/sessions" {% if active == "sessions" %}aria-current="page"{% endif %}><img src="/static/images/icons/clock.svg" alt="" width="19" height="19"> Sessions</a></li>
+            <li><a href="/profile" {% if active == "profile" %}aria-current="page"{% endif %}><img src="/static/images/icons/moon.svg" alt="" width="19" height="19"> Profile &amp; bedtime</a></li>
         </ul>
     </nav>
-    <button type="button" id="reading-toggle" aria-pressed="false">Reading Assistance</button>
-</header>
+
+    <div class="privacy-note">
+        <p><img src="/static/images/icons/shield.svg" alt="" width="16" height="16"> Privacy first</p>
+        <p>No real names needed. Everything you write is private to you.</p>
+    </div>
+
+    <div class="user-chip">
+        {% if nickname %}
+            <p>Signed in as {{ nickname }}</p>
+            <a href="/logout">Log out</a>
+        {% else %}
+            <p>Not signed in</p>
+            <a href="/account">Sign in or sign up</a>
+        {% endif %}
+    </div>
+</aside>

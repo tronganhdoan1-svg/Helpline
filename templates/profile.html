@@ -1,0 +1,27 @@
+{% include "head.html" %}
+{% include "header.html" %}
+<main>
+    <h1>{{ nickname }}</h1>
+    <p>Signed in as {{ email }}.</p>
+
+    <section class="nickname" aria-labelledby="nickname-title">
+        <h2 id="nickname-title">Your nickname</h2>
+        <form action="/nickname" method="POST">
+            <label for="nickname-input">Nickname</label>
+            <input type="text" id="nickname-input" name="nickname" value="{{ nickname }}" maxlength="50" required>
+            <input type="submit" value="Save nickname">
+        </form>
+    </section>
+
+    <section id="bedtime" class="bedtime" aria-labelledby="bedtime-title">
+        <h2 id="bedtime-title">Your bedtime</h2>
+        <p>App sessions that run past your bedtime are marked on your sessions page.</p>
+        <form action="/bedtime" method="POST">
+            <label for="bedtime-input">Bedtime</label>
+            <input type="time" id="bedtime-input" name="bedtime" value="{% if bedtime %}{{ bedtime }}{% endif %}">
+            <input type="submit" value="Save bedtime">
+        </form>
+        <p class="hint">Leave it empty and save to clear it.</p>
+    </section>
+</main>
+{% include "footer.html" %}

@@ -1,0 +1,28 @@
+{% include "head.html" %}
+{% include "header.html" %}
+<main>
+    <section class="journal-write" aria-labelledby="journal-title">
+        <h1 id="journal-title">Put down what you're carrying</h1>
+        <p>No prompts, no pressure. Only you can see what you write here.</p>
+        <form action="/process-journal" method="POST">
+            <label for="body">Today's entry</label>
+            <textarea id="body" name="body" rows="8" maxlength="5000" required></textarea>
+            <input type="submit" value="Save entry">
+        </form>
+    </section>
+
+    <section class="journal-entries" aria-labelledby="entries-title">
+        <h2 id="entries-title">Past entries</h2>
+        {% if entries %}
+            {% for entry in entries %}
+            <article class="journal-entry">
+                <h3>{{ entry.created_text }}</h3>
+                <p>{{ entry.body }}</p>
+            </article>
+            {% endfor %}
+        {% else %}
+            <p>Nothing here yet. Your first entry will show up here.</p>
+        {% endif %}
+    </section>
+</main>
+{% include "footer.html" %}

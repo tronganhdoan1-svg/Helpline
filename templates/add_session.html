@@ -1,25 +1,29 @@
-{% set page_title = "Become a member" %}
-{% set page_description = "Register as a member of Helpline." %}
 {% include "head.html" %}
 {% include "header.html" %}
 <main>
-  <h1>We'll help you overcome your distractors</h1>
+    <h1>Open the app on purpose</h1>
+    <p>Tell us which app you're about to use and how long you plan to stay. We'll keep the time. Come back to this page to see if your plan is up.</p>
 
-  <form action="/process-session" method="post">
-    <label>The app that has been distracting you:
-      <input type="text" name="app" required>
-    </label><br><br>
+    <form action="/process-session" method="POST" class="session-form">
+        <label for="app">Which app are you opening? (for example TikTok, YouTube, Instagram)</label>
+        <input type="text" id="app" name="app" maxlength="50" required>
 
-    <label for="duration">How long do you need, {{ session.get("firstName") }}?</label>
-    <select id="duration" name="duration">
-        <option value="5 mins">5 minutes</option>
-        <option value="10 mins">10 minutes</option>
-        <option value="15 mins">15 minutes</option>
-        <option value="20 mins">20 minutes</option>
-    </select><br><br>
+        <label for="duration">How long do you plan to stay, {{ nickname }}?</label>
+        <select id="duration" name="duration">
+            <option value="5">5 minutes</option>
+            <option value="10">10 minutes</option>
+            <option value="15" selected>15 minutes</option>
+            <option value="20">20 minutes</option>
+            <option value="30">30 minutes</option>
+            <option value="45">45 minutes</option>
+            <option value="60">60 minutes</option>
+        </select>
 
-    <p><input type="submit" value="Start Break"></p>
+        {% if not bedtime %}
+        <p class="hint">Sessions are also checked against your bedtime. <a href="/profile">Set your bedtime</a>.</p>
+        {% endif %}
 
-  </form>
+        <input type="submit" value="Start session">
+    </form>
 </main>
 {% include "footer.html" %}
