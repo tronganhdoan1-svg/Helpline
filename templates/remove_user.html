@@ -1,0 +1,13 @@
+{% include "head.html" %}
+{% include "header.html" %}
+<main>
+    <h1>Remove {{ person.nickname }}?</h1>
+    <p>This deletes the account for {{ person.email }}, along with all of their journal entries and app sessions. It can't be undone.</p>
+
+    <form action="/admin/confirm-remove" method="POST">
+        <input type="hidden" name="pID" value="{{ person.pID }}">
+        <input type="submit" value="Yes, remove this user">
+    </form>
+    <a href="/admin">Cancel</a>
+</main>
+{% include "footer.html" %}

@@ -2,7 +2,7 @@ import mysql.connector
 import os
 import random
 from dotenv import load_dotenv
-from flask import Flask, session, request, render_template, url_for, redirect
+from flask import Flask, session, request, render_template, jsonify, url_for, redirect
 
 load_dotenv()
 
@@ -41,6 +41,11 @@ def not_allowed():
     return render_template("not-allowed.html",
                            page_title="Please sign in · Helpline",
                            page_description="Sign in to use this page.")
+
+
+def is_admin():
+    """True if the signed-in person is an admin (Person.role = 1)."""
+    return "pID" in session and "role" in session and session["role"] == 1
 
 
 def error_page(message, link_url, link_text):
@@ -108,7 +113,7 @@ def signup():
 
     # Read the new row back so we know its pID
     cursor.execute('''
-        SELECT `pID`, `nickname`, `email` FROM `Person`
+        SELECT `pID`, `nickname`, `email`, `role` FROM `Person`
         WHERE `email` = %s
         ''', (email,))
     row = cursor.fetchone()
@@ -119,6 +124,7 @@ def signup():
     session["pID"] = row["pID"]
     session["nickname"] = row["nickname"]
     session["email"] = row["email"]
+    session["role"] = row["role"]
     return redirect(url_for('home'))
 
 
@@ -130,7 +136,7 @@ def signin():
     conn = get_connection()
     cursor = conn.cursor(dictionary=True)
     cursor.execute('''
-        SELECT `pID`, `nickname`, `email` FROM `Person`
+        SELECT `pID`, `nickname`, `email`, `role` FROM `Person`
         WHERE `email` = %s AND `password` = %s
         ''', (email, password))
     row = cursor.fetchone()
@@ -142,6 +148,7 @@ def signin():
         session["pID"] = row["pID"]
         session["nickname"] = row["nickname"]
         session["email"] = row["email"]
+        session["role"] = row["role"]
         return redirect(url_for('home'))
     else:
         return error_page("That email and password don't match.", "/account", "Back to sign in")
@@ -276,16 +283,9 @@ def describe(s, bedtime):
             s["status"] = "Stayed within plan"
 
 
-@app.route("/sessions")
-def sessions():
-    if "pID" not in session:
-        return not_allowed()
-
-    # How many days back to show: 7, 30, 90 or 365
-    days = request.args.get('range')
-    if days != "30" and days != "90" and days != "365":
-        days = "7"
-
+def get_sessions(days):
+    """The signed-in person's app sessions from the last `days` days, newest first,
+    with describe() already run on each one. Used by /sessions and /sessionsJSON."""
     bedtime = get_bedtime()
 
     conn = get_connection()
@@ -301,9 +301,30 @@ def sessions():
     cursor.close()
     conn.close()
 
-    total_minutes = 0
     for s in rows:
         describe(s, bedtime)
+
+    return rows
+
+
+def get_range():
+    """How many days back to show: "7", "30", "90" or "365" (from ?range=)."""
+    days = request.args.get('range')
+    if days != "30" and days != "90" and days != "365":
+        days = "7"
+    return days
+
+
+@app.route("/sessions")
+def sessions():
+    if "pID" not in session:
+        return not_allowed()
+
+    days = get_range()
+    rows = get_sessions(days)
+
+    total_minutes = 0
+    for s in rows:
         total_minutes = total_minutes + s["used_minutes"]
 
     return render_template("session.html",
@@ -315,6 +336,17 @@ def sessions():
                            count=len(rows),
                            total_minutes=total_minutes,
                            days=days)
+
+
+# AJAX: static/js/main.js fetches this when the "Show" select on /sessions changes,
+# and rebuilds the list without reloading the page (like /peopleJSON in the course).
+@app.route("/sessionsJSON")
+def sessions_json():
+    if "pID" not in session:
+        return jsonify([])
+
+    rows = get_sessions(get_range())
+    return jsonify(rows)
 
 
 @app.route("/sessions/<sID>")
@@ -414,6 +446,59 @@ def end_session(sID):
     return redirect("/sessions/" + sID)
 
 
+# Delete works like the course's /delete/<person_id> + /confirm-delete:
+# a page that asks "are you sure?", then a POST form with the id in a hidden input.
+
+@app.route("/sessions/<sID>/delete")
+def delete_session(sID):
+    if "pID" not in session:
+        return not_allowed()
+
+    conn = get_connection()
+    cursor = conn.cursor(dictionary=True)
+    cursor.execute('''
+        SELECT ''' + SESSION_COLUMNS + '''
+        FROM `AppSession`
+        WHERE `sID` = %s AND `pID` = %s
+        ''', (sID, session["pID"]))
+    s = cursor.fetchone()
+
+    cursor.close()
+    conn.close()
+
+    if not s:
+        return error_page("We couldn't find that app session.", "/sessions", "Back to your sessions")
+
+    return render_template("delete_session.html",
+                           page_title="Delete this app session? · Helpline",
+                           page_description="Delete one of your app sessions.",
+                           active="sessions",
+                           nickname=session["nickname"],
+                           s=s)
+
+
+@app.route("/confirm-delete-session", methods=["POST"])
+def confirm_delete_session():
+    if "pID" not in session:
+        return not_allowed()
+
+    sID = request.form.get('sID')
+
+    # `pID` in the WHERE means people can only delete their own sessions
+    conn = get_connection()
+    cursor = conn.cursor()
+    cursor.execute('''
+        DELETE FROM `AppSession`
+        WHERE `sID` = %s AND `pID` = %s
+        ''', (sID, session["pID"]))
+    conn.commit()
+
+    cursor.close()
+    conn.close()
+
+    return redirect(url_for('sessions'))
+
+
 # ---------- profile: nickname and bedtime ----------
 
 @app.route("/profile")
@@ -427,6 +512,7 @@ def profile():
                            active="profile",
                            nickname=session["nickname"],
                            email=session["email"],
+                           admin=is_admin(),
                            bedtime=get_bedtime())
 
 
@@ -474,3 +560,97 @@ def set_bedtime():
     conn.close()
 
     return redirect(url_for('profile'))
+
+
+# ---------- admin: remove users ----------
+# `Person.role` is 1 for an admin and 0 for everyone else, like `role` in the course's
+# sessions demo. Make someone an admin by setting their role to 1 in phpMyAdmin.
+# is_admin() is near the top of this file.
+
+@app.route("/admin")
+def admin():
+    if not is_admin():
+        return not_allowed()
+
+    conn = get_connection()
+    cursor = conn.cursor(dictionary=True)
+    cursor.execute('''
+        SELECT `pID`, `nickname`, `email`, `role`,
+            DATE_FORMAT(`created_at`, '%b %e, %Y') AS created_text
+        FROM `Person`
+        ORDER BY `pID`
+        ''')
+    people = cursor.fetchall()
+
+    cursor.close()
+    conn.close()
+
+    return render_template("admin.html",
+                           page_title="Manage users · Helpline",
+                           page_description="Admin page: see and remove Helpline accounts.",
+                           active="profile",
+                           nickname=session["nickname"],
+                           my_pID=session["pID"],
+                           people=people)
+
+
+@app.route("/admin/remove/<pID>")
+def remove_user(pID):
+    if not is_admin():
+        return not_allowed()
+
+    conn = get_connection()
+    cursor = conn.cursor(dictionary=True)
+    cursor.execute('''
+        SELECT `pID`, `nickname`, `email` FROM `Person`
+        WHERE `pID` = %s
+        ''', (pID,))
+    person = cursor.fetchone()
+
+    cursor.close()
+    conn.close()
+
+    if not person:
+        return error_page("We couldn't find that user.", "/admin", "Back to manage users")
+
+    if person["pID"] == session["pID"]:
+        return error_page("You can't remove your own account from here.", "/admin", "Back to manage users")
+
+    return render_template("remove_user.html",
+                           page_title="Remove this user? · Helpline",
+                           page_description="Admin page: remove one Helpline account.",
+                           active="profile",
+                           nickname=session["nickname"],
+                           person=person)
+
+
+@app.route("/admin/confirm-remove", methods=["POST"])
+def confirm_remove_user():
+    if not is_admin():
+        return not_allowed()
+
+    pID = request.form.get('pID')
+
+    # Same check as the page before, in case someone sends the form by hand
+    if pID == str(session["pID"]):
+        return error_page("You can't remove your own account from here.", "/admin", "Back to manage users")
+
+    # There are no FOREIGN KEYs, so delete the person's sessions and journal first,
+    # then the person. Three DELETEs, one commit.
+    conn = get_connection()
+    cursor = conn.cursor()
+    cursor.execute('''
+        DELETE FROM `AppSession` WHERE `pID` = %s
+        ''', (pID,))
+    cursor.execute('''
+        DELETE FROM `JournalEntry` WHERE `pID` = %s
+        ''', (pID,))
+    cursor.execute('''
+        DELETE FROM `Person` WHERE `pID` = %s
+        ''', (pID,))
+    conn.commit()
+
+    cursor.close()
+    conn.close()
+
+    return redirect(url_for('admin'))

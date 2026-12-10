@@ -8,56 +8,60 @@ DROP TABLE IF EXISTS `JournalEntry`;
 DROP TABLE IF EXISTS `Person`;
 
 --
--- Table `Person`: one row per user, guest or account.
--- A guest has no email/password. Signing up fills those in on the SAME row,
--- so everything the guest already made stays attached.
+-- Table `Person`: one row per account.
+-- No real names: people pick a nickname. Email is only used to sign in.
+-- `bedtime` is text like '23:30', which is what <input type="time"> sends.
+-- `role` is 1 for an admin (can remove users on /admin) and 0 for everyone else.
 --
 CREATE TABLE `Person` (
-    `pID` int NOT NULL AUTO_INCREMENT,
+    `pID` int(11) NOT NULL AUTO_INCREMENT,
     `nickname` varchar(50) NOT NULL,
-    `email` varchar(255) NULL UNIQUE,
-    `password` varchar(255) NULL,
+    `email` varchar(255) NOT NULL,
+    `password` varchar(255) NOT NULL,
     `DOB` date NULL,
-    `bedtime` time NULL,
+    `bedtime` varchar(5) NULL,
+    `role` int(11) NOT NULL DEFAULT 0,
     `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
     PRIMARY KEY (`pID`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Table `JournalEntry`: journal and private-space writing.
+-- `pID` is the Person who wrote it.
 --
 CREATE TABLE `JournalEntry` (
-    `jID` int NOT NULL AUTO_INCREMENT,
-    `pID` int NOT NULL,
-    `body` text NOT NULL,
+    `jID` int(11) NOT NULL AUTO_INCREMENT,
+    `pID` int(11) NOT NULL,
+    `body` varchar(5000) NOT NULL,
     `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
-    PRIMARY KEY (`jID`),
-    FOREIGN KEY (`pID`) REFERENCES `Person`(`pID`) ON DELETE CASCADE
+    PRIMARY KEY (`jID`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Table `AppSession`: one stretch of time spent in a distracting app
 -- (TikTok, YouTube...), started with a plan in minutes and ended by the user.
--- `end` is NULL while the session is still going.
+-- `pID` is the Person it belongs to. `end` is NULL while the session is still going.
 -- Not called `Session` so it doesn't get mixed up with Flask's `session`.
 -- Used minutes = end - start, so it isn't stored. Bedtime is on `Person`.
 --
 CREATE TABLE `AppSession` (
-    `sID` int NOT NULL AUTO_INCREMENT,
-    `pID` int NOT NULL,
+    `sID` int(11) NOT NULL AUTO_INCREMENT,
+    `pID` int(11) NOT NULL,
     `app` varchar(50) NOT NULL,
     `start` timestamp NOT NULL DEFAULT current_timestamp(),
-    `planned_minutes` int NOT NULL,
+    `planned_minutes` int(11) NOT NULL,
     `end` timestamp NULL,
-    PRIMARY KEY (`sID`),
-    FOREIGN KEY (`pID`) REFERENCES `Person`(`pID`) ON DELETE CASCADE
+    PRIMARY KEY (`sID`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Sample data: one guest with a few app sessions
+-- Sample data: two accounts, both with the password password123
+--   demo@example.com   a normal user
+--   admin@example.com  an admin (role 1)
 --
-INSERT INTO `Person` (`pID`, `nickname`, `bedtime`) VALUES
-(1, 'Cozy Meadow', '23:30');
+INSERT INTO `Person` (`pID`, `nickname`, `email`, `password`, `bedtime`, `role`) VALUES
+(1, 'Cozy Meadow', 'demo@example.com', 'password123', '23:30', 0),
+(2, 'Steady Harbor', 'admin@example.com', 'password123', NULL, 1);
 
 INSERT INTO `AppSession` (`pID`, `app`, `start`, `planned_minutes`, `end`) VALUES
 (1, 'TikTok', '2026-12-08 19:42:00', 15, '2026-12-08 19:59:00'),

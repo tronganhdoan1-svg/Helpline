@@ -1,0 +1,19 @@
+{% include "head.html" %}
+{% include "header.html" %}
+<main>
+    <h1>Delete this app session?</h1>
+    <p>This can't be undone.</p>
+
+    <section class="session-facts" aria-label="Session to delete">
+        <h2>{{ s.app }}</h2>
+        <p>Started: {{ s.start_text }}</p>
+        <p>Planned {{ s.planned_minutes }} min · Used {{ s.used_minutes }} min</p>
+    </section>
+
+    <form action="/confirm-delete-session" method="POST">
+        <input type="hidden" name="sID" value="{{ s.sID }}">
+        <input type="submit" value="Yes, delete it">
+    </form>
+    <a href="/sessions/{{ s.sID }}">Cancel</a>
+</main>
+{% include "footer.html" %}

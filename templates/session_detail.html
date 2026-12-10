@@ -28,5 +28,7 @@
             <input type="submit" value="I'm done with {{ s.app }}">
         </form>
     {% endif %}
+
+    <p><a href="/sessions/{{ s.sID }}/delete" class="delete-link">Delete this session</a></p>
 </main>
 {% include "footer.html" %}

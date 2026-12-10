@@ -23,5 +23,13 @@
         </form>
         <p class="hint">Leave it empty and save to clear it.</p>
     </section>
+
+    {% if admin %}
+    <section class="admin-link" aria-labelledby="admin-title">
+        <h2 id="admin-title">Admin</h2>
+        <p>You're an admin, so you can see and remove accounts.</p>
+        <a href="/admin">Manage users</a>
+    </section>
+    {% endif %}
 </main>
 {% include "footer.html" %}

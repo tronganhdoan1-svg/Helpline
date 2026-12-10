@@ -1,0 +1,38 @@
+{% include "head.html" %}
+{% include "header.html" %}
+<main>
+    <p><a href="/profile">Back to your profile</a></p>
+    <h1>Manage users</h1>
+    <p>Everyone with a Helpline account. Removing a user also deletes their journal entries and app sessions.</p>
+
+    <table class="user-table">
+        <caption>All accounts</caption>
+        <thead>
+            <tr>
+                <th scope="col">Nickname</th>
+                <th scope="col">Email</th>
+                <th scope="col">Joined</th>
+                <th scope="col">Role</th>
+                <th scope="col">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for person in people %}
+            <tr>
+                <td>{{ person.nickname }}</td>
+                <td>{{ person.email }}</td>
+                <td>{{ person.created_text }}</td>
+                <td>{% if person.role == 1 %}Admin{% else %}User{% endif %}</td>
+                <td>
+                    {% if person.pID == my_pID %}
+                    That's you
+                    {% else %}
+                    <a href="/admin/remove/{{ person.pID }}">Remove {{ person.nickname }}</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</main>
+{% include "footer.html" %}
