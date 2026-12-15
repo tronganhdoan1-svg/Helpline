@@ -1,8 +1,13 @@
 {% include "head.html" %}
 {% include "header.html" %}
-<main>
-    <h1>Please sign in first</h1>
-    <p>This part of Helpline is private to you, so you need to be signed in to see it.</p>
-    <a href="/account">Sign in or sign up</a>
+<main class="content content-narrow">
+    <section class="card card-navy panel message-card">
+        <span class="icon-box icon-box-sm"><span class="icon icon-lock"></span></span>
+        <h1 class="page-title">Please sign in first</h1>
+        <p class="card-text">This part of Helpline is private to you, so you need to be signed in to see it.</p>
+        <div class="button-row panel-foot">
+            <a href="/account" class="primary-btn">Sign in or sign up</a>
+        </div>
+    </section>
 </main>
 {% include "footer.html" %}

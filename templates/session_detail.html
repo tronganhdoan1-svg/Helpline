@@ -1,34 +1,51 @@
 {% include "head.html" %}
 {% include "header.html" %}
-<main>
-    <p><a href="/sessions">Back to your sessions</a></p>
-    <h1>{{ s.app }}</h1>
-    <p class="status">{{ s.status }}</p>
+<main class="content content-narrow">
+    <p><a href="/sessions" class="back-link"><span class="icon icon-arrow"></span> Back to your sessions</a></p>
 
-    <section class="session-facts" aria-label="Session details">
-        <p>Started: {{ s.start_text }}</p>
-        <p>Plan: {{ s.planned_minutes }} minutes, until {{ s.planned_end_text }}</p>
-        <p>Used: {{ s.used_minutes }} minutes{% if s.active %} so far{% endif %}</p>
-        {% if bedtime %}
-            {% if s.past_bedtime %}
-            <p>Bedtime: Past your bedtime</p>
-            {% else %}
-            <p>Bedtime: Before your bedtime</p>
-            {% endif %}
-        {% endif %}
+    <section class="page-head">
+        <div>
+            <p class="eyebrow">
+                <span class="icon icon-clock"></span>
+                App session
+            </p>
+            <h1 class="page-title">{{ s.app }}</h1>
+            <p class="status{% if s.active %} is-active{% endif %}">{{ s.status }}</p>
+        </div>
     </section>
 
-    {% if s.active %}
-        {% if s.plan_over %}
-        <p class="plan-over" role="alert">Your {{ s.planned_minutes }} minutes are up. This is a good moment to close {{ s.app }}.</p>
-        {% else %}
-        <p class="hint">Reload this page to check if your plan is up.</p>
-        {% endif %}
-        <form action="/sessions/{{ s.sID }}/end" method="POST">
-            <input type="submit" value="I'm done with {{ s.app }}">
-        </form>
-    {% endif %}
+    <section class="card card-navy panel">
+        <dl class="session-facts" aria-label="Session details">
+            <div><dt>Started</dt><dd>{{ s.start_text }}</dd></div>
+            <div><dt>Plan</dt><dd>{{ s.planned_minutes }} minutes, until {{ s.planned_end_text }}</dd></div>
+            <div><dt>Used</dt><dd>{{ s.used_minutes }} minutes{% if s.active %} so far{% endif %}</dd></div>
+            {% if bedtime %}
+            <div><dt>Bedtime</dt><dd>{% if s.past_bedtime %}Past your bedtime{% else %}Before your bedtime{% endif %}</dd></div>
+            {% endif %}
+        </dl>
 
-    <p><a href="/sessions/{{ s.sID }}/delete" class="delete-link">Delete this session</a></p>
+        {% if s.active %}
+            {% if s.plan_over %}
+            <p class="plan-over" role="alert">
+                <span class="icon icon-alert"></span>
+                Your {{ s.planned_minutes }} minutes are up. This is a good moment to close {{ s.app }}.
+            </p>
+            {% else %}
+            <p class="hint">Reload this page to check if your plan is up.</p>
+            {% endif %}
+        {% endif %}
+
+        <div class="button-row panel-foot">
+            {% if s.active %}
+            <form action="/sessions/{{ s.sID }}/end" method="POST">
+                <input type="submit" value="I'm done with {{ s.app }}" class="primary-btn">
+            </form>
+            {% endif %}
+            <a href="/sessions/{{ s.sID }}/delete" class="delete-btn">
+                <span class="icon icon-trash"></span>
+                Delete this session
+            </a>
+        </div>
+    </section>
 </main>
 {% include "footer.html" %}

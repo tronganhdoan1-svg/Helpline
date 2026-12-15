@@ -1,34 +1,64 @@
 {% include "head.html" %}
 {% include "header.html" %}
-<main>
-    <h1>{{ nickname }}</h1>
-    <p>Signed in as {{ email }}.</p>
-
-    <section class="nickname" aria-labelledby="nickname-title">
-        <h2 id="nickname-title">Your nickname</h2>
-        <form action="/nickname" method="POST">
-            <label for="nickname-input">Nickname</label>
-            <input type="text" id="nickname-input" name="nickname" value="{{ nickname }}" maxlength="50" required>
-            <input type="submit" value="Save nickname">
-        </form>
+<main class="content">
+    <section class="page-head">
+        <div>
+            <p class="eyebrow">
+                <span class="icon icon-sparkle"></span>
+                Your profile
+            </p>
+            <h1 class="page-title">{{ nickname }}</h1>
+            <p class="page-sub">Signed in as {{ email }}.</p>
+        </div>
     </section>
 
-    <section id="bedtime" class="bedtime" aria-labelledby="bedtime-title">
-        <h2 id="bedtime-title">Your bedtime</h2>
-        <p>App sessions that run past your bedtime are marked on your sessions page.</p>
-        <form action="/bedtime" method="POST">
-            <label for="bedtime-input">Bedtime</label>
-            <input type="time" id="bedtime-input" name="bedtime" value="{% if bedtime %}{{ bedtime }}{% endif %}">
-            <input type="submit" value="Save bedtime">
-        </form>
-        <p class="hint">Leave it empty and save to clear it.</p>
-    </section>
+    <div class="grid grid-two">
+        <section class="card card-navy panel nickname" aria-labelledby="nickname-title">
+            <div class="section-head">
+                <span class="icon-box icon-box-sm"><span class="icon icon-pencil"></span></span>
+                <h2 class="section-title" id="nickname-title">Your nickname</h2>
+            </div>
+            <form action="/nickname" method="POST" class="form">
+                <div class="field">
+                    <label for="nickname-input" class="field-label">Nickname</label>
+                    <input type="text" id="nickname-input" name="nickname" class="field-input" value="{{ nickname }}" maxlength="50" required>
+                </div>
+                <div class="button-row">
+                    <input type="submit" value="Save nickname" class="primary-btn">
+                </div>
+            </form>
+        </section>
+
+        <section id="bedtime" class="card card-navy panel bedtime" aria-labelledby="bedtime-title">
+            <div class="section-head">
+                <span class="icon-box icon-box-sm"><span class="icon icon-moon"></span></span>
+                <h2 class="section-title" id="bedtime-title">Your bedtime</h2>
+            </div>
+            <p class="card-text">App sessions that run past your bedtime are marked on your sessions page.</p>
+            <form action="/bedtime" method="POST" class="form">
+                <div class="field">
+                    <label for="bedtime-input" class="field-label">Bedtime</label>
+                    <input type="time" id="bedtime-input" name="bedtime" class="field-input" value="{% if bedtime %}{{ bedtime }}{% endif %}">
+                    <p class="hint">Leave it empty and save to clear it.</p>
+                </div>
+                <div class="button-row">
+                    <input type="submit" value="Save bedtime" class="primary-btn">
+                </div>
+            </form>
+        </section>
+    </div>
 
     {% if admin %}
-    <section class="admin-link" aria-labelledby="admin-title">
-        <h2 id="admin-title">Admin</h2>
-        <p>You're an admin, so you can see and remove accounts.</p>
-        <a href="/admin">Manage users</a>
+    <section class="card card-navy panel admin-link" aria-labelledby="admin-title">
+        <div class="section-head">
+            <span class="icon-box icon-box-sm"><span class="icon icon-shield"></span></span>
+            <h2 class="section-title" id="admin-title">Admin</h2>
+        </div>
+        <p class="card-text">You're an admin, so you can see and remove accounts.</p>
+        <a href="/admin" class="card-link">
+            Manage users
+            <span class="icon icon-arrow"></span>
+        </a>
     </section>
     {% endif %}
 </main>

@@ -1,19 +1,30 @@
 {% include "head.html" %}
 {% include "header.html" %}
-<main>
-    <h1>Delete this app session?</h1>
-    <p>This can't be undone.</p>
-
-    <section class="session-facts" aria-label="Session to delete">
-        <h2>{{ s.app }}</h2>
-        <p>Started: {{ s.start_text }}</p>
-        <p>Planned {{ s.planned_minutes }} min · Used {{ s.used_minutes }} min</p>
+<main class="content content-narrow">
+    <section class="page-head">
+        <div>
+            <p class="eyebrow eyebrow-warn">
+                <span class="icon icon-alert"></span>
+                This can't be undone
+            </p>
+            <h1 class="page-title">Delete this app session?</h1>
+        </div>
     </section>
 
-    <form action="/confirm-delete-session" method="POST">
-        <input type="hidden" name="sID" value="{{ s.sID }}">
-        <input type="submit" value="Yes, delete it">
-    </form>
-    <a href="/sessions/{{ s.sID }}">Cancel</a>
+    <section class="card card-navy panel" aria-label="Session to delete">
+        <h2 class="section-title">{{ s.app }}</h2>
+        <dl class="session-facts">
+            <div><dt>Started</dt><dd>{{ s.start_text }}</dd></div>
+            <div><dt>Time</dt><dd>Planned {{ s.planned_minutes }} min · Used {{ s.used_minutes }} min</dd></div>
+        </dl>
+
+        <div class="button-row panel-foot">
+            <form action="/confirm-delete-session" method="POST">
+                <input type="hidden" name="sID" value="{{ s.sID }}">
+                <input type="submit" value="Yes, delete it" class="danger-btn">
+            </form>
+            <a href="/sessions/{{ s.sID }}" class="ghost-btn">Cancel</a>
+        </div>
+    </section>
 </main>
 {% include "footer.html" %}

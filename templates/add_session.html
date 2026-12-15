@@ -1,29 +1,47 @@
 {% include "head.html" %}
 {% include "header.html" %}
-<main>
-    <h1>Open the app on purpose</h1>
-    <p>Tell us which app you're about to use and how long you plan to stay. We'll keep the time. Come back to this page to see if your plan is up.</p>
+<main class="content content-narrow">
+    <p><a href="/sessions" class="back-link"><span class="icon icon-arrow"></span> Back to your sessions</a></p>
 
-    <form action="/process-session" method="POST" class="session-form">
-        <label for="app">Which app are you opening? (for example TikTok, YouTube, Instagram)</label>
-        <input type="text" id="app" name="app" maxlength="50" required>
+    <section class="page-head">
+        <div>
+            <p class="eyebrow">
+                <span class="icon icon-clock"></span>
+                New app session
+            </p>
+            <h1 class="page-title">Open the app on purpose</h1>
+            <p class="page-sub">Tell us which app you're about to use and how long you plan to stay. We'll keep the time. Come back to this page to see if your plan is up.</p>
+        </div>
+    </section>
 
-        <label for="duration">How long do you plan to stay, {{ nickname }}?</label>
-        <select id="duration" name="duration">
-            <option value="5">5 minutes</option>
-            <option value="10">10 minutes</option>
-            <option value="15" selected>15 minutes</option>
-            <option value="20">20 minutes</option>
-            <option value="30">30 minutes</option>
-            <option value="45">45 minutes</option>
-            <option value="60">60 minutes</option>
-        </select>
+    <section class="card card-navy panel">
+        <form action="/process-session" method="POST" class="form session-form">
+            <div class="field">
+                <label for="app" class="field-label">Which app are you opening?</label>
+                <input type="text" id="app" name="app" class="field-input" maxlength="50" placeholder="For example TikTok, YouTube, Instagram" required>
+            </div>
 
-        {% if not bedtime %}
-        <p class="hint">Sessions are also checked against your bedtime. <a href="/profile">Set your bedtime</a>.</p>
-        {% endif %}
+            <div class="field">
+                <label for="duration" class="field-label">How long do you plan to stay, {{ nickname }}?</label>
+                <select id="duration" name="duration" class="field-input">
+                    <option value="5">5 minutes</option>
+                    <option value="10">10 minutes</option>
+                    <option value="15" selected>15 minutes</option>
+                    <option value="20">20 minutes</option>
+                    <option value="30">30 minutes</option>
+                    <option value="45">45 minutes</option>
+                    <option value="60">60 minutes</option>
+                </select>
+            </div>
 
-        <input type="submit" value="Start session">
-    </form>
+            {% if not bedtime %}
+            <p class="hint">Sessions are also checked against your bedtime. <a href="/profile#bedtime">Set your bedtime</a>.</p>
+            {% endif %}
+
+            <div class="button-row">
+                <input type="submit" value="Start session" class="primary-btn">
+            </div>
+        </form>
+    </section>
 </main>
 {% include "footer.html" %}

@@ -1,13 +1,26 @@
 {% include "head.html" %}
 {% include "header.html" %}
-<main>
-    <h1>Remove {{ person.nickname }}?</h1>
-    <p>This deletes the account for {{ person.email }}, along with all of their journal entries and app sessions. It can't be undone.</p>
+<main class="content content-narrow">
+    <section class="page-head">
+        <div>
+            <p class="eyebrow eyebrow-warn">
+                <span class="icon icon-alert"></span>
+                This can't be undone
+            </p>
+            <h1 class="page-title">Remove {{ person.nickname }}?</h1>
+        </div>
+    </section>
 
-    <form action="/admin/confirm-remove" method="POST">
-        <input type="hidden" name="pID" value="{{ person.pID }}">
-        <input type="submit" value="Yes, remove this user">
-    </form>
-    <a href="/admin">Cancel</a>
+    <section class="card card-navy panel">
+        <p class="card-text">This deletes the account for {{ person.email }}, along with all of their journal entries and app sessions. It can't be undone.</p>
+
+        <div class="button-row panel-foot">
+            <form action="/admin/confirm-remove" method="POST">
+                <input type="hidden" name="pID" value="{{ person.pID }}">
+                <input type="submit" value="Yes, remove this user" class="danger-btn">
+            </form>
+            <a href="/admin" class="ghost-btn">Cancel</a>
+        </div>
+    </section>
 </main>
 {% include "footer.html" %}

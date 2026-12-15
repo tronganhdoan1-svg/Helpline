@@ -1,56 +1,98 @@
 {% include "head.html" %}
 {% include "header.html" %}
-<main>
-    <section class="intro">
-        <p class="eyebrow"><img src="/static/images/icons/sparkle.svg" alt="" width="16" height="16"> A quiet moment for you</p>
-        <h1>Hello{% if nickname %}, {{ nickname }}{% endif %}.<br><span>How are you, really?</span></h1>
-        <p>You don't have to have the right words. Start wherever you are.</p>
+<main class="content">
+    <section class="hero">
+        <div>
+            <p class="eyebrow">
+                <span class="icon icon-sparkle"></span>
+                A quiet moment for you
+            </p>
+            <h1 class="hero-title">
+                <span>Hello{% if nickname %}, {{ nickname }}{% endif %}.</span>
+                <span class="hero-sub">How are you, really?</span>
+            </h1>
+        </div>
+        <p class="hero-note">You don't have to have the right words. Start wherever you are.</p>
     </section>
 
-    <section class="featured">
-        <a href="/journal" class="card card-journal">
-            <img src="/static/images/icons/pen.svg" alt="" width="20" height="20">
-            <p class="eyebrow">Anonymous journal</p>
-            <h2>Put down what you're carrying.</h2>
-            <p>Your words stay with you</p>
-            <img src="/static/images/icons/arrow.svg" alt="" width="20" height="20">
-        </a>
-    </section>
+    <section class="grid grid-top">
+        <article class="card card-journal">
+            <span class="icon-box">
+                <span class="icon icon-pencil"></span>
+            </span>
 
-    <section class="break-bedtime" aria-label="App sessions and bedtime">
-        <a href="/add" class="card">
-            <img src="/static/images/icons/clock.svg" alt="" width="20" height="20">
-            <h3>Open apps on purpose</h3>
-            <p>Plan how long you'll spend in TikTok or YouTube, and see when your time is up.</p>
-            <span>Start an app session <img src="/static/images/icons/arrow.svg" alt="" width="20" height="20"></span>
-        </a>
+            <div class="card-body">
+                <p class="card-eyebrow">Anonymous journal</p>
+                <h2 class="journal-title">Put down what you're carrying.</h2>
+            </div>
 
-        <a href="/profile" class="card">
-            <img src="/static/images/icons/moon.svg" alt="" width="20" height="20">
-            <h3>Make room for rest</h3>
-            <p>Choose your bedtime and see which app sessions ran past it.</p>
-            <span>Set my bedtime <img src="/static/images/icons/arrow.svg" alt="" width="20" height="20"></span>
-        </a>
-    </section>
-
-    <section class="small-cards">
-        <a href="/journal" class="card">
-            <img src="/static/images/icons/lock.svg" alt="" width="18" height="18">
-            <h3>Private space</h3>
-            <p>Write freely. No prompts, no pressure.</p>
-            <img src="/static/images/icons/arrow.svg" alt="" width="16" height="16">
-        </a>
-
-        <article class="card">
-            <img src="/static/images/icons/clock.svg" alt="" width="18" height="18">
-            <h3>One-minute reset</h3>
-            <p>Breathe in for four, out for six.</p>
+            <div class="card-foot">
+                <span>Your words stay with you</span>
+                <a href="/journal" class="arrow-btn" aria-label="Open the journal">
+                    <span class="icon icon-arrow"></span>
+                </a>
+            </div>
         </article>
 
-        <article class="card">
-            <img src="/static/images/icons/heart.svg" alt="" width="18" height="18">
-            <h3>A gentle reminder</h3>
-            <p>You are allowed to take this slowly.</p>
+        <article class="card card-navy card-support">
+            <div class="card-head">
+                <span class="icon-box">
+                    <span class="icon icon-clock"></span>
+                </span>
+            </div>
+
+            <p class="card-eyebrow">App sessions</p>
+            <h2 class="support-title">Open apps on purpose.</h2>
+            <p class="card-text">Plan how long you'll spend in TikTok or YouTube, and see when your time is up.</p>
+
+            <a href="/add" class="card-link card-link-ruled">
+                Start an app session
+                <span class="icon icon-arrow"></span>
+            </a>
+        </article>
+    </section>
+
+    <section class="grid grid-two" aria-label="Bedtime and private space">
+        <article class="card card-navy card-small">
+            <span class="icon-box icon-box-sm">
+                <span class="icon icon-moon"></span>
+            </span>
+            <h3 class="small-title">Make room for rest</h3>
+            <p class="card-text">Choose your bedtime and see which app sessions ran past it.</p>
+            <a href="/profile#bedtime" class="card-link">
+                Set my bedtime
+                <span class="icon icon-arrow"></span>
+            </a>
+        </article>
+
+        <article class="card card-navy card-small">
+            <span class="icon-box icon-box-sm">
+                <span class="icon icon-lock"></span>
+            </span>
+            <h3 class="small-title">Private space</h3>
+            <p class="card-text">Write freely. No prompts, no pressure.</p>
+            <a href="/journal" class="card-link">
+                Start writing
+                <span class="icon icon-arrow"></span>
+            </a>
+        </article>
+    </section>
+
+    <section class="grid grid-two" aria-label="Small reminders">
+        <article class="card card-navy card-small">
+            <span class="icon-box icon-box-sm">
+                <span class="icon icon-wind"></span>
+            </span>
+            <h3 class="small-title">One-minute reset</h3>
+            <p class="card-text">Breathe in for four, out for six.</p>
+        </article>
+
+        <article class="card card-navy card-small">
+            <span class="icon-box icon-box-sm">
+                <span class="icon icon-heart"></span>
+            </span>
+            <h3 class="small-title">A gentle reminder</h3>
+            <p class="card-text">You are allowed to take this slowly.</p>
         </article>
     </section>
 </main>

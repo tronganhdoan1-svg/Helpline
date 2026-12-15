@@ -1,44 +1,53 @@
 {# Signup + signin popup. Opened by #account-open (see static/js/main.js).
    If the URL has ?account_error=... (wrong password, email taken), it opens by itself
    with that message. `account_error` comes from main.py. #}
-<dialog id="account-dialog" aria-labelledby="account-title" {% if account_error %}open{% endif %}>
-    <form method="dialog">
-        <button type="submit" aria-label="Close">×</button>
+<dialog id="account-dialog" class="account-dialog" aria-labelledby="account-title" {% if account_error %}open{% endif %}>
+    <form method="dialog" class="dialog-close">
+        <button type="submit" class="menu-btn" aria-label="Close"><span class="icon icon-close"></span></button>
     </form>
 
-    <h2 id="account-title">Keep your space on every device</h2>
-    <p>You stay anonymous. Your email is only used to sign in. You keep your nickname, {{ me.nickname }}, and everything you've saved.</p>
+    <h2 id="account-title" class="section-title">Keep your space on every device</h2>
+    <p class="card-text">You stay anonymous. Your email is only used to sign in. You keep your nickname, {{ me.nickname }}, and everything you've saved.</p>
 
     {% if account_error %}
-    <p role="alert">{{ account_error }}</p>
+    <p class="plan-over" role="alert"><span class="icon icon-alert"></span> {{ account_error }}</p>
     {% endif %}
 
-    <section aria-labelledby="signup-title">
-        <h3 id="signup-title">New here? Save your space</h3>
-        <form action="/signup" method="post">
-            <label>Email
-                <input type="email" name="email" autocomplete="email" required>
+    <section aria-labelledby="dialog-signup-title">
+        <h3 id="dialog-signup-title" class="card-eyebrow">New here? Save your space</h3>
+        <form action="/signup" method="post" class="form">
+            <label class="field">
+                <span class="field-label">Email</span>
+                <input type="email" name="email" class="field-input" autocomplete="email" required>
             </label>
-            <label>Password (at least 8 characters)
-                <input type="password" name="password" minlength="8" autocomplete="new-password" required>
+            <label class="field">
+                <span class="field-label">Password (at least 8 characters)</span>
+                <input type="password" name="password" class="field-input" minlength="8" autocomplete="new-password" required>
             </label>
-            <label>Date of birth (optional)
-                <input type="date" name="DOB">
+            <label class="field">
+                <span class="field-label">Date of birth (optional)</span>
+                <input type="date" name="DOB" class="field-input">
             </label>
-            <button type="submit">Save my space</button>
+            <div class="button-row">
+                <button type="submit" class="primary-btn">Save my space</button>
+            </div>
         </form>
     </section>
 
-    <section aria-labelledby="signin-title">
-        <h3 id="signin-title">Already saved? Sign in</h3>
-        <form action="/signin" method="post">
-            <label>Email
-                <input type="email" name="email" autocomplete="email" required>
+    <section aria-labelledby="dialog-signin-title">
+        <h3 id="dialog-signin-title" class="card-eyebrow">Already saved? Sign in</h3>
+        <form action="/signin" method="post" class="form">
+            <label class="field">
+                <span class="field-label">Email</span>
+                <input type="email" name="email" class="field-input" autocomplete="email" required>
             </label>
-            <label>Password
-                <input type="password" name="password" autocomplete="current-password" required>
+            <label class="field">
+                <span class="field-label">Password</span>
+                <input type="password" name="password" class="field-input" autocomplete="current-password" required>
             </label>
-            <button type="submit">Sign in</button>
+            <div class="button-row">
+                <button type="submit" class="ghost-btn">Sign in</button>
+            </div>
         </form>
     </section>
 </dialog>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <!-- Every page includes head.html, header.html and footer.html with Jinja's include,
          so the shared parts are written once: https://jinja.palletsprojects.com/en/stable/templates/#include -->
@@ -9,6 +9,17 @@
     <meta name="author" content="Helpline">
     <title>{{ page_title }}</title>
     <link rel="icon" href="/static/images/logo.png" type="image/png">
-    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <!-- Apply the saved theme before the page paints, so it doesn't flash dark then light -->
+    <script>
+        try {
+            const savedTheme = localStorage.getItem("helpline-theme");
+            if (savedTheme === "light" || savedTheme === "dark") {
+                document.documentElement.dataset.theme = savedTheme;
+            }
+        } catch (error) {}
+    </script>
 </head>
 <body>

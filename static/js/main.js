@@ -1,5 +1,106 @@
 // Helpline scripts.
-// The theme toggle and mobile menu buttons in header.html are placeholders for later.
+// Runs on every page: the Flask templates (header.html / footer.html) and the
+// static prototypes in /static, so each part checks that its elements exist first.
+
+
+// ---------- Theme toggle ----------
+// style.css switches colours with <html data-theme="light|dark">.
+// The choice is saved so it stays the same on every page (head.html reads it early).
+
+const themeButton = document.querySelector("#theme-toggle, #themeBtn");
+
+function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    if (themeButton) {
+        const isLight = theme === "light";
+        themeButton.setAttribute("aria-pressed", String(isLight));
+        themeButton.setAttribute("aria-label", isLight ? "Switch to dark theme" : "Switch to light theme");
+    }
+}
+
+if (themeButton) {
+    applyTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
+
+    themeButton.addEventListener("click", () => {
+        const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+        applyTheme(next);
+        try {
+            localStorage.setItem("helpline-theme", next);
+        } catch (error) {
+            // Private browsing can block storage; the theme still changes for this page.
+        }
+    });
+}
+
+
+// ---------- Mobile menu ----------
+// Under 900px wide the sidebar slides in when .app has the menu-open class.
+
+const app = document.querySelector(".app");
+const menuOpenButton = document.querySelector("#menu-open, #menuBtn");
+const menuCloseButton = document.querySelector("#menu-close");
+const backdrop = document.querySelector("#backdrop");
+
+function setMenu(open) {
+    app.classList.toggle("menu-open", open);
+    if (menuOpenButton) {
+        menuOpenButton.setAttribute("aria-expanded", String(open));
+    }
+}
+
+if (app && menuOpenButton) {
+    menuOpenButton.addEventListener("click", () => setMenu(true));
+
+    if (menuCloseButton) {
+        menuCloseButton.addEventListener("click", () => setMenu(false));
+    }
+    if (backdrop) {
+        backdrop.addEventListener("click", () => setMenu(false));
+    }
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && app.classList.contains("menu-open")) {
+            setMenu(false);
+            menuOpenButton.focus();
+        }
+    });
+}
+
+
+// ---------- Cookie banner ----------
+
+const cookieBanner = document.querySelector("#cookie-banner");
+const acceptCookies = document.querySelector("#accept-cookies");
+
+if (cookieBanner && acceptCookies) {
+    try {
+        if (localStorage.getItem("helpline-cookies") === "accepted") {
+            cookieBanner.hidden = true;
+        }
+    } catch (error) {}
+
+    acceptCookies.addEventListener("click", (event) => {
+        event.preventDefault();
+        cookieBanner.hidden = true;
+        try {
+            localStorage.setItem("helpline-cookies", "accepted");
+        } catch (error) {}
+    });
+}
+
+
+// ---------- Greeting (static prototype home page) ----------
+
+const greeting = document.querySelector("#greeting");
+if (greeting) {
+    const hour = new Date().getHours();
+    let partOfDay = "evening";
+    if (hour < 12) {
+        partOfDay = "morning";
+    } else if (hour < 18) {
+        partOfDay = "afternoon";
+    }
+    greeting.textContent = `Good ${partOfDay},`;
+}
 
 
 // ---------- AJAX: sessions filter ----------
@@ -24,6 +125,7 @@ async function getSessions(days) {
 
     if (result.length == 0) {
         let emptyP = document.createElement("p");
+        emptyP.className = "empty-note";
         emptyP.textContent = "No app sessions here yet. Start one before you open an app, and it shows up here.";
         results.appendChild(emptyP);
         return;

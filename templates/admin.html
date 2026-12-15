@@ -1,38 +1,54 @@
 {% include "head.html" %}
 {% include "header.html" %}
-<main>
-    <p><a href="/profile">Back to your profile</a></p>
-    <h1>Manage users</h1>
-    <p>Everyone with a Helpline account. Removing a user also deletes their journal entries and app sessions.</p>
+<main class="content">
+    <p><a href="/profile" class="back-link"><span class="icon icon-arrow"></span> Back to your profile</a></p>
 
-    <table class="user-table">
-        <caption>All accounts</caption>
-        <thead>
-            <tr>
-                <th scope="col">Nickname</th>
-                <th scope="col">Email</th>
-                <th scope="col">Joined</th>
-                <th scope="col">Role</th>
-                <th scope="col">Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for person in people %}
-            <tr>
-                <td>{{ person.nickname }}</td>
-                <td>{{ person.email }}</td>
-                <td>{{ person.created_text }}</td>
-                <td>{% if person.role == 1 %}Admin{% else %}User{% endif %}</td>
-                <td>
-                    {% if person.pID == my_pID %}
-                    That's you
-                    {% else %}
-                    <a href="/admin/remove/{{ person.pID }}">Remove {{ person.nickname }}</a>
-                    {% endif %}
-                </td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+    <section class="page-head">
+        <div>
+            <p class="eyebrow">
+                <span class="icon icon-shield"></span>
+                Admin
+            </p>
+            <h1 class="page-title">Manage users</h1>
+            <p class="page-sub">Everyone with a Helpline account. Removing a user also deletes their journal entries and app sessions.</p>
+        </div>
+    </section>
+
+    <section class="card card-navy panel">
+        <div class="table-wrap">
+            <table class="data-table user-table">
+                <caption>All accounts</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Nickname</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Joined</th>
+                        <th scope="col">Role</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for person in people %}
+                    <tr>
+                        <td class="cell-strong">{{ person.nickname }}</td>
+                        <td>{{ person.email }}</td>
+                        <td>{{ person.created_text }}</td>
+                        <td><span class="role-tag{% if person.role == 1 %} role-admin{% endif %}">{% if person.role == 1 %}Admin{% else %}User{% endif %}</span></td>
+                        <td>
+                            {% if person.pID == my_pID %}
+                            <span class="muted">That's you</span>
+                            {% else %}
+                            <a href="/admin/remove/{{ person.pID }}" class="delete-btn">
+                                <span class="icon icon-trash"></span>
+                                Remove {{ person.nickname }}
+                            </a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
 </main>
 {% include "footer.html" %}

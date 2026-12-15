@@ -1,47 +1,85 @@
 <!-- Pages pass `active` (home, journal, sessions, profile) so the nav marks the current page,
-     and `nickname` when someone is signed in. -->
-<header class="topbar">
-    <button type="button" id="menu-open" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
-        <img src="/static/images/icons/menu.svg" alt="" width="20" height="20">
-    </button>
-    <p>Your space is private</p>
-    <p class="anon-badge">You're anonymous</p>
-    <button type="button" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false">
-        <img src="/static/images/icons/moon.svg" alt="" width="18" height="18">
-    </button>
-</header>
+     and `nickname` when someone is signed in.
+     header.html opens <div class="app"> and <div class="main">; footer.html closes them. -->
+<div class="app">
 
-<aside id="sidebar" class="sidebar">
-    <div class="brand">
-        <img src="/static/images/logo.png" alt="Helpline sprout logo" width="28" height="28">
-        <span>Helpline</span>
-        <button type="button" id="menu-close" aria-label="Close navigation">
-            <img src="/static/images/icons/close.svg" alt="" width="20" height="20">
-        </button>
-    </div>
+    <aside id="sidebar" class="sidebar">
+        <div class="sidebar-top">
+            <a href="/" class="brand">
+                <span class="brand-logo">
+                    <span class="brand-sprout"></span>
+                </span>
+                <span class="brand-name">Helpline</span>
+            </a>
+            <button type="button" id="menu-close" class="menu-btn sidebar-close" aria-label="Close navigation">
+                <span class="icon icon-close"></span>
+            </button>
+        </div>
 
-    <nav aria-label="Main">
-        <ul>
-            <li><a href="/" {% if active == "home" %}aria-current="page"{% endif %}><img src="/static/images/icons/home.svg" alt="" width="19" height="19"> Home</a></li>
-            <li><a href="/journal" {% if active == "journal" %}aria-current="page"{% endif %}><img src="/static/images/icons/book.svg" alt="" width="19" height="19"> Journal</a></li>
-            <li><a href="/journal"><img src="/static/images/icons/lock.svg" alt="" width="19" height="19"> Private Space</a></li>
-            <li><a href="/sessions" {% if active == "sessions" %}aria-current="page"{% endif %}><img src="/static/images/icons/clock.svg" alt="" width="19" height="19"> Sessions</a></li>
-            <li><a href="/profile" {% if active == "profile" %}aria-current="page"{% endif %}><img src="/static/images/icons/moon.svg" alt="" width="19" height="19"> Profile &amp; bedtime</a></li>
-        </ul>
-    </nav>
+        <nav class="nav" aria-label="Main">
+            <a href="/" class="nav-link{% if active == 'home' %} active{% endif %}" {% if active == "home" %}aria-current="page"{% endif %}>
+                <span class="icon icon-home"></span>
+                Home
+            </a>
+            <a href="/journal" class="nav-link{% if active == 'journal' %} active{% endif %}" {% if active == "journal" %}aria-current="page"{% endif %}>
+                <span class="icon icon-book"></span>
+                Journal
+            </a>
+            <a href="/sessions" class="nav-link{% if active == 'sessions' %} active{% endif %}" {% if active == "sessions" %}aria-current="page"{% endif %}>
+                <span class="icon icon-clock"></span>
+                Sessions
+            </a>
+            <a href="/profile" class="nav-link{% if active == 'profile' %} active{% endif %}" {% if active == "profile" %}aria-current="page"{% endif %}>
+                <span class="icon icon-moon"></span>
+                Profile &amp; bedtime
+            </a>
+        </nav>
 
-    <div class="privacy-note">
-        <p><img src="/static/images/icons/shield.svg" alt="" width="16" height="16"> Privacy first</p>
-        <p>No real names needed. Everything you write is private to you.</p>
-    </div>
+        <div class="sidebar-bottom">
+            <div class="privacy-card">
+                <p class="privacy-title">
+                    <span class="icon icon-shield"></span>
+                    Privacy first
+                </p>
+                <p class="privacy-text">No real names needed. Everything you write is private to you.</p>
+            </div>
 
-    <div class="user-chip">
-        {% if nickname %}
-            <p>Signed in as {{ nickname }}</p>
-            <a href="/logout">Log out</a>
-        {% else %}
-            <p>Not signed in</p>
-            <a href="/account">Sign in or sign up</a>
-        {% endif %}
-    </div>
-</aside>
+            <div class="identity">
+                <span class="identity-avatar"></span>
+                {% if nickname %}
+                <div class="identity-info">
+                    <span class="identity-name">{{ nickname }}</span>
+                    <a href="/logout" class="identity-link">Log out</a>
+                </div>
+                {% else %}
+                <div class="identity-info">
+                    <span class="identity-name">Not signed in</span>
+                    <a href="/account" class="identity-link">Sign in or sign up</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </aside>
+
+    <div class="backdrop" id="backdrop"></div>
+
+    <div class="main">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button type="button" id="menu-open" class="menu-btn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+                    <span class="icon icon-menu"></span>
+                </button>
+                <p class="topbar-note">Your space is private</p>
+            </div>
+
+            <div class="topbar-actions">
+                <span class="status-pill">
+                    <span class="status-dot"></span>
+                    You're anonymous
+                </span>
+                <button type="button" id="theme-toggle" class="theme-btn" aria-label="Switch to light theme" aria-pressed="false">
+                    <span class="icon icon-sun"></span>
+                    <span class="icon icon-moon"></span>
+                </button>
+            </div>
+        </header>

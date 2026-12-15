@@ -1,28 +1,37 @@
 {% include "head.html" %}
 {% include "header.html" %}
-<main>
-    <section class="sessions-head">
-        <h1>Your app sessions</h1>
-        <p>Time spent in apps, compared to what you planned.</p>
-        <a href="/add" class="button">Start an app session</a>
+<main class="content">
+    <section class="page-head sessions-head">
+        <div>
+            <p class="eyebrow">
+                <span class="icon icon-clock"></span>
+                App sessions
+            </p>
+            <h1 class="page-title">Your app sessions</h1>
+            <p class="page-sub">Time spent in apps, compared to what you planned.</p>
+        </div>
+        <a href="/add" class="primary-btn">Start an app session</a>
     </section>
 
-    <form method="GET" action="/sessions" class="session-filter">
-        <label for="range">Show</label>
-        <select name="range" id="range">
-            <option value="7" {% if days == "7" %}selected{% endif %}>Last 7 days</option>
-            <option value="30" {% if days == "30" %}selected{% endif %}>Last 30 days</option>
-            <option value="90" {% if days == "90" %}selected{% endif %}>Last 3 months</option>
-            <option value="365" {% if days == "365" %}selected{% endif %}>Last 12 months</option>
-        </select>
-        <!-- main.js removes this button and updates the list as soon as the select changes -->
-        <input type="submit" value="Update" id="range-submit">
-    </form>
+    <section class="card card-navy panel session-list" aria-labelledby="recent-title">
+        <div class="panel-head">
+            <h2 class="section-title" id="recent-title">Last {{ days }} days</h2>
 
-    <section class="session-list" aria-labelledby="recent-title">
-        <h2 id="recent-title">Last {{ days }} days</h2>
+            <form method="GET" action="/sessions" class="session-filter">
+                <label for="range" class="field-label">Show</label>
+                <select name="range" id="range" class="field-input">
+                    <option value="7" {% if days == "7" %}selected{% endif %}>Last 7 days</option>
+                    <option value="30" {% if days == "30" %}selected{% endif %}>Last 30 days</option>
+                    <option value="90" {% if days == "90" %}selected{% endif %}>Last 3 months</option>
+                    <option value="365" {% if days == "365" %}selected{% endif %}>Last 12 months</option>
+                </select>
+                <!-- main.js removes this button and updates the list as soon as the select changes -->
+                <input type="submit" value="Update" id="range-submit" class="ghost-btn">
+            </form>
+        </div>
+
         <!-- main.js empties #session-results and fills it again from /sessionsJSON -->
-        <div id="session-results" aria-live="polite">
+        <div id="session-results" class="session-results" aria-live="polite">
         {% if sessions %}
             <p class="summary">Sessions: {{ count }} · {{ total_minutes }} min in apps</p>
             {% for s in sessions %}
@@ -35,7 +44,7 @@
             </article>
             {% endfor %}
         {% else %}
-            <p>No app sessions here yet. Start one before you open an app, and it shows up here.</p>
+            <p class="empty-note">No app sessions here yet. Start one before you open an app, and it shows up here.</p>
         {% endif %}
         </div>
     </section>

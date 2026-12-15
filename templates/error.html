@@ -1,8 +1,13 @@
 {% include "head.html" %}
 {% include "header.html" %}
-<main>
-    <h1>Something went wrong</h1>
-    <p role="alert">{{ message }}</p>
-    <a href="{{ link_url }}">{{ link_text }}</a>
+<main class="content content-narrow">
+    <section class="card card-navy panel message-card">
+        <span class="icon-box icon-box-sm icon-box-warn"><span class="icon icon-alert"></span></span>
+        <h1 class="page-title">Something went wrong</h1>
+        <p class="card-text" role="alert">{{ message }}</p>
+        <div class="button-row panel-foot">
+            <a href="{{ link_url }}" class="primary-btn">{{ link_text }}</a>
+        </div>
+    </section>
 </main>
 {% include "footer.html" %}

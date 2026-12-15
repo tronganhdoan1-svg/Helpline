@@ -1,39 +1,74 @@
 {% include "head.html" %}
 {% include "header.html" %}
-<main>
-    <h1>Keep your space on every device</h1>
-    <p>You stay anonymous. Your email is only used to sign in, and you pick a nickname instead of your real name.</p>
-
-    <section aria-labelledby="signup-title">
-        <h2 id="signup-title">New here? Save your space</h2>
-        <form action="/signup" method="POST">
-            <label for="signup-nickname">Nickname</label>
-            <input type="text" id="signup-nickname" name="nickname" value="{{ suggested_name }}" maxlength="50" required>
-
-            <label for="signup-email">Email</label>
-            <input type="email" id="signup-email" name="email" required>
-
-            <label for="signup-password">Password (at least 8 characters)</label>
-            <input type="password" id="signup-password" name="password" minlength="8" required>
-
-            <label for="signup-dob">Date of birth (optional)</label>
-            <input type="date" id="signup-dob" name="DOB">
-
-            <input type="submit" value="Save my space">
-        </form>
+<main class="content">
+    <section class="hero">
+        <div>
+            <p class="eyebrow">
+                <span class="icon icon-shield"></span>
+                You stay anonymous
+            </p>
+            <h1 class="hero-title">
+                <span>Keep your space</span>
+                <span class="hero-sub">on every device.</span>
+            </h1>
+        </div>
+        <p class="hero-note">Your email is only used to sign in, and you pick a nickname instead of your real name.</p>
     </section>
 
-    <section aria-labelledby="signin-title">
-        <h2 id="signin-title">Already saved? Sign in</h2>
-        <form action="/signin" method="POST">
-            <label for="signin-email">Email</label>
-            <input type="email" id="signin-email" name="email" required>
+    <div class="grid grid-two">
+        <section class="card card-navy panel" aria-labelledby="signup-title">
+            <div class="section-head">
+                <span class="icon-box icon-box-sm"><span class="icon icon-user-plus"></span></span>
+                <div>
+                    <p class="card-eyebrow">New here?</p>
+                    <h2 class="section-title" id="signup-title">Save your space</h2>
+                </div>
+            </div>
+            <form action="/signup" method="POST" class="form">
+                <div class="field">
+                    <label for="signup-nickname" class="field-label">Nickname</label>
+                    <input type="text" id="signup-nickname" name="nickname" class="field-input" value="{{ suggested_name }}" maxlength="50" required>
+                </div>
+                <div class="field">
+                    <label for="signup-email" class="field-label">Email</label>
+                    <input type="email" id="signup-email" name="email" class="field-input" autocomplete="email" required>
+                </div>
+                <div class="field">
+                    <label for="signup-password" class="field-label">Password (at least 8 characters)</label>
+                    <input type="password" id="signup-password" name="password" class="field-input" minlength="8" autocomplete="new-password" required>
+                </div>
+                <div class="field">
+                    <label for="signup-dob" class="field-label">Date of birth (optional)</label>
+                    <input type="date" id="signup-dob" name="DOB" class="field-input">
+                </div>
+                <div class="button-row">
+                    <input type="submit" value="Save my space" class="primary-btn">
+                </div>
+            </form>
+        </section>
 
-            <label for="signin-password">Password</label>
-            <input type="password" id="signin-password" name="password" required>
-
-            <input type="submit" value="Sign in">
-        </form>
-    </section>
+        <section class="card card-navy panel" aria-labelledby="signin-title">
+            <div class="section-head">
+                <span class="icon-box icon-box-sm"><span class="icon icon-lock"></span></span>
+                <div>
+                    <p class="card-eyebrow">Already saved?</p>
+                    <h2 class="section-title" id="signin-title">Sign in</h2>
+                </div>
+            </div>
+            <form action="/signin" method="POST" class="form">
+                <div class="field">
+                    <label for="signin-email" class="field-label">Email</label>
+                    <input type="email" id="signin-email" name="email" class="field-input" autocomplete="email" required>
+                </div>
+                <div class="field">
+                    <label for="signin-password" class="field-label">Password</label>
+                    <input type="password" id="signin-password" name="password" class="field-input" autocomplete="current-password" required>
+                </div>
+                <div class="button-row">
+                    <input type="submit" value="Sign in" class="primary-btn">
+                </div>
+            </form>
+        </section>
+    </div>
 </main>
 {% include "footer.html" %}

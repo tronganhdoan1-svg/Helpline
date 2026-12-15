@@ -1,28 +1,58 @@
 {% include "head.html" %}
 {% include "header.html" %}
-<main>
-    <section class="journal-write" aria-labelledby="journal-title">
-        <h1 id="journal-title">Put down what you're carrying</h1>
-        <p>No prompts, no pressure. Only you can see what you write here.</p>
-        <form action="/process-journal" method="POST">
-            <label for="body">Today's entry</label>
-            <textarea id="body" name="body" rows="8" maxlength="5000" required></textarea>
-            <input type="submit" value="Save entry">
-        </form>
+<main class="content">
+    <section class="page-head">
+        <div>
+            <p class="eyebrow">
+                <span class="icon icon-book"></span>
+                Anonymous journal
+            </p>
+            <h1 class="page-title" id="journal-title">Put down what you're carrying</h1>
+            <p class="page-sub">No prompts, no pressure. Only you can see what you write here.</p>
+        </div>
     </section>
 
-    <section class="journal-entries" aria-labelledby="entries-title">
-        <h2 id="entries-title">Past entries</h2>
-        {% if entries %}
-            {% for entry in entries %}
-            <article class="journal-entry">
-                <h3>{{ entry.created_text }}</h3>
-                <p>{{ entry.body }}</p>
-            </article>
-            {% endfor %}
-        {% else %}
-            <p>Nothing here yet. Your first entry will show up here.</p>
-        {% endif %}
-    </section>
+    <div class="journal-layout">
+        <section class="card card-navy editor-card" aria-labelledby="journal-title">
+            <form action="/process-journal" method="POST" class="editor">
+                <div class="editor-head">
+                    <label for="body" class="editor-date">Today's entry</label>
+                </div>
+                <textarea id="body" name="body" class="entry-body" rows="8" maxlength="5000" placeholder="Start wherever you are…" required></textarea>
+                <div class="editor-foot">
+                    <p class="word-count">Up to 5000 characters</p>
+                    <div class="editor-actions">
+                        <input type="submit" value="Save entry" class="primary-btn">
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <section class="card card-navy entries-card" aria-labelledby="entries-title">
+            <div class="entries-head">
+                <h2 class="entries-title" id="entries-title">Past entries</h2>
+            </div>
+
+            {% if entries %}
+            <ul class="entry-list">
+                {% for entry in entries %}
+                <li class="entry">
+                    <article class="entry-static">
+                        <h3 class="entry-date">{{ entry.created_text }}</h3>
+                        <p class="entry-text">{{ entry.body }}</p>
+                    </article>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p class="entries-empty">Nothing here yet. Your first entry will show up here.</p>
+            {% endif %}
+
+            <p class="entries-note">
+                <span class="icon icon-lock"></span>
+                Only you can see these entries.
+            </p>
+        </section>
+    </div>
 </main>
 {% include "footer.html" %}
