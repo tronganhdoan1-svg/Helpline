@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in | Helpline</title>
+
+   
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div class="room">
+
+        <label class="theme-switch">
+            <span class="switch-icon switch-icon-moon"></span>
+            <input type="checkbox" id="themeToggle" aria-label="Switch to light theme">
+            <span class="switch-track">
+                <span class="switch-thumb"></span>
+            </span>
+            <span class="switch-icon switch-icon-sun"></span>
+        </label>
+
+        <main class="login-side">
+            <section class="login-card glass">
+                <div class="glass-line"></div>
+
+                <div class="brand">
+                    <span class="brand-logo">
+                        <span class="brand-sprout"></span>
+                    </span>
+                    <span class="brand-name">Helpline</span>
+                </div>
+
+                <div class="auth-view" id="signInView">
+                    <div class="login-heading">
+                        <h2 tabindex="-1">Welcome back</h2>
+                        <p>Sign in to your private space.</p>
+                    </div>
+
+                    <form class="login-form" id="loginForm">
+                        <div class="inputs">
+                            <label class="input-wrap">
+                                <span class="input-icon mail-icon"></span>
+                                <input type="email" name="email" placeholder="Email address" aria-label="Email address" autocomplete="email" required>
+                            </label>
+                            <label class="input-wrap">
+                                <span class="input-icon lock-icon"></span>
+                                <input type="password" name="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required>
+                            </label>
+                        </div>
+
+                        <div class="login-options">
+                            <label class="remember">
+                                <input type="checkbox" name="remember">
+                                Remember me
+                            </label>
+                            <a href="#" class="link">Forgot password?</a>
+                        </div>
+
+                        <button type="submit" class="sign-in">Sign in</button>
+                    </form>
+
+                    <div class="divider">
+                        <span></span>
+                        <b>or continue with</b>
+                        <span></span>
+                    </div>
+
+                    <div class="socials">
+                        <button type="button" class="social-btn">
+                            <span class="google-icon">G</span>
+                            Google
+                        </button>
+                        <button type="button" class="social-btn">
+                            <span class="github-icon"></span>
+                            GitHub
+                        </button>
+                    </div>
+
+                    <div class="login-footer">
+                        <p>New to Helpline? <a href="#create-account" class="link">Create an account</a></p>
+                        <a href="index.html" class="link">Continue anonymously</a>
+                    </div>
+                </div>
+
+                <div class="auth-view" id="createView" hidden>
+                    <div class="login-heading">
+                        <h2 tabindex="-1">Create your space</h2>
+                        <p>No real name needed, just your own space.</p>
+                    </div>
+
+                    <form class="login-form" id="createForm">
+                        <div class="inputs">
+                            <label class="input-wrap">
+                                <span class="input-icon user-icon"></span>
+                                <input type="text" name="nickname" placeholder="Nickname (optional)" aria-label="Nickname, optional" autocomplete="nickname" maxlength="30">
+                            </label>
+                            <label class="input-wrap">
+                                <span class="input-icon mail-icon"></span>
+                                <input type="email" name="email" placeholder="Email address" aria-label="Email address" autocomplete="email" required>
+                            </label>
+                            <label class="input-wrap">
+                                <span class="input-icon lock-icon"></span>
+                                <input type="password" name="password" id="newPassword" placeholder="Password (8+ characters)" aria-label="Password, at least 8 characters" autocomplete="new-password" minlength="8" required>
+                            </label>
+                            <label class="input-wrap">
+                                <span class="input-icon lock-icon"></span>
+                                <input type="password" name="confirmPassword" id="confirmPassword" placeholder="Confirm password" aria-label="Confirm password" autocomplete="new-password" required>
+                            </label>
+                        </div>
+
+                        <label class="remember agree">
+                            <input type="checkbox" name="terms" required>
+                            <span>I agree to the <a href="#" class="link">Terms</a> and <a href="#" class="link">Privacy Policy</a></span>
+                        </label>
+
+                        <button type="submit" class="sign-in">Create account</button>
+                    </form>
+
+                    <div class="divider">
+                        <span></span>
+                        <b>or sign up with</b>
+                        <span></span>
+                    </div>
+
+                    <div class="socials">
+                        <button type="button" class="social-btn">
+                            <span class="google-icon">G</span>
+                            Google
+                        </button>
+                        <button type="button" class="social-btn">
+                            <span class="github-icon"></span>
+                            GitHub
+                        </button>
+                    </div>
+
+                    <div class="login-footer">
+                        <p>Already have an account? <a href="#sign-in" class="link">Sign in</a></p>
+                        <a href="index.html" class="link">Continue anonymously</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+    </div>
+
+    <script src="JS/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support | Helpline</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="images/helpline logo.png" type="image/x-icon">
+</head>
+<body>
+    <div class="app">
+
+        <aside class="sidebar" id="sidebar">
+            <a href="index.html" class="brand">
+                <span class="brand-logo">
+                    <span class="brand-sprout"></span>
+                </span>
+                <span class="brand-name">Helpline</span>
+            </a>
+
+            <nav class="nav" aria-label="Main">
+                <a href="index.html" class="nav-link">
+                    <span class="icon icon-home"></span>
+                    Home
+                </a>
+                <a href="journal.html" class="nav-link">
+                    <span class="icon icon-book"></span>
+                    Journal
+                </a>
+                <a href="private-space.html" class="nav-link">
+                    <span class="icon icon-lock"></span>
+                    Private Space
+                </a>
+                <a href="#" class="nav-link">
+                    <span class="icon icon-headphones"></span>
+                    Sessions
+                </a>
+                <a href="support.html" class="nav-link active" aria-current="page">
+                    <span class="icon icon-lifebuoy"></span>
+                    Support
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="privacy-card">
+                    <p class="privacy-title">
+                        <span class="icon icon-shield"></span>
+                        Privacy first
+                    </p>
+                    <p class="privacy-text">No names, no profiles. Your writing stays on this device.</p>
+                </div>
+
+                <div class="identity">
+                    <span class="identity-avatar"></span>
+                    <span class="identity-name">Quiet Meadow</span>
+                </div>
+            </div>
+        </aside>
+
+        <div class="backdrop" id="backdrop"></div>
+
+        <div class="main">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+                        <span class="icon icon-menu"></span>
+                    </button>
+                    <p class="topbar-note">Your space is private · Anonymous session</p>
+                </div>
+
+                <div class="topbar-actions">
+                    <span class="status-pill">
+                        <span class="status-dot"></span>
+                        You're anonymous
+                    </span>
+                    <button type="button" class="theme-btn" id="themeBtn" aria-label="Switch to light theme">
+                        <span class="icon icon-sun"></span>
+                        <span class="icon icon-moon"></span>
+                    </button>
+                </div>
+            </header>
+
+            <main class="content">
+
+                <section class="hero">
+                    <div>
+                        <p class="eyebrow">
+                            <span class="icon icon-lifebuoy"></span>
+                            Support
+                        </p>
+                        <h1 class="hero-title">
+                            <span>You don't have to</span>
+                            <span class="hero-sub">handle this alone.</span>
+                        </h1>
+                    </div>
+                    <p class="hero-note">Free, confidential lines you can reach any time. Choose your country to see the right numbers.</p>
+                </section>
+
+                <section class="emergency-card" aria-labelledby="emergencyTitle">
+                    <span class="emergency-icon">
+                        <span class="icon icon-alert"></span>
+                    </span>
+                    <div class="emergency-text">
+                        <h2 class="emergency-title" id="emergencyTitle">In immediate danger?</h2>
+                        <p id="emergencyDesc">If you or someone else could get hurt, call emergency services now.</p>
+                    </div>
+                    <div class="emergency-actions" id="emergencyActions">
+                        <a class="emergency-call" id="emergencyCall" href="tel:911">
+                            <span class="icon icon-phone"></span>
+                            Call <span id="emergencyNumber">911</span>
+                        </a>
+                        <button type="button" class="copy-btn" id="emergencyCopy" data-copy="911" aria-label="Copy 911">
+                            <span class="icon icon-copy"></span>
+                        </button>
+                    </div>
+                </section>
+
+                <div class="region-row">
+                    <p class="region-label" id="regionLabel">Showing support lines for</p>
+                    <div class="chips" role="radiogroup" aria-labelledby="regionLabel">
+                        <label class="chip">
+                            <input type="radio" name="region" value="ca">
+                            <span>Canada</span>
+                        </label>
+                        <label class="chip">
+                            <input type="radio" name="region" value="us">
+                            <span>United States</span>
+                        </label>
+                        <label class="chip">
+                            <input type="radio" name="region" value="uk">
+                            <span>United Kingdom</span>
+                        </label>
+                        <label class="chip">
+                            <input type="radio" name="region" value="au">
+                            <span>Australia</span>
+                        </label>
+                        <label class="chip">
+                            <input type="radio" name="region" value="other">
+                            <span>Somewhere else</span>
+                        </label>
+                    </div>
+                </div>
+
+                <section class="lines-grid" id="linesGrid" aria-live="polite"></section>
+
+                <section class="grid support-grid-bottom">
+
+                    <article class="card card-navy people-card">
+                        <div class="section-head">
+                            <span class="icon-box">
+                                <span class="icon icon-user-plus"></span>
+                            </span>
+                            <div>
+                                <p class="card-eyebrow">My people</p>
+                                <h2 class="section-title">Who you can reach out to</h2>
+                            </div>
+                        </div>
+
+                        <p class="card-text people-intro">Add people you trust, like a friend, family member or doctor. They're saved only on this device, and nobody is ever contacted for you.</p>
+
+                        <ul class="people-list" id="peopleList"></ul>
+                        <p class="people-empty" id="peopleEmpty">No one added yet.</p>
+
+                        <form class="people-form" id="peopleForm">
+                            <div class="people-fields">
+                                <input type="text" class="field-input" name="name" placeholder="Name" aria-label="Name" maxlength="40" autocomplete="off" required>
+                                <input type="text" class="field-input" name="relation" placeholder="Who they are (optional)" aria-label="Who they are, optional" maxlength="40" autocomplete="off">
+                                <input type="tel" class="field-input" name="phone" placeholder="Phone number" aria-label="Phone number" maxlength="30" pattern="[\d\s+\(\)\.\-]{3,}" title="Use numbers, spaces, + ( ) - or ." autocomplete="off" required>
+                            </div>
+                            <button type="submit" class="primary-btn">Add contact</button>
+                        </form>
+                    </article>
+
+                    <article class="card card-navy guide-card">
+                        <div class="section-head">
+                            <span class="icon-box">
+                                <span class="icon icon-sparkle"></span>
+                            </span>
+                            <div>
+                                <p class="card-eyebrow">Not sure who to call?</p>
+                                <h2 class="section-title">A quick guide</h2>
+                            </div>
+                        </div>
+
+                        <ul class="guide-list">
+                            <li>
+                                <span class="guide-dot guide-dot-alert"></span>
+                                <span>
+                                    <strong>Call <span class="guide-emergency">911</span></strong>
+                                    Someone is hurt or in danger, or you can't keep yourself safe right now.
+                                </span>
+                            </li>
+                            <li>
+                                <span class="guide-dot"></span>
+                                <span>
+                                    <strong>Call or text a crisis line</strong>
+                                    Your thoughts feel too heavy to carry, or you're worried about someone else.
+                                </span>
+                            </li>
+                            <li>
+                                <span class="guide-dot guide-dot-calm"></span>
+                                <span>
+                                    <strong>Talk to a Helpline listener</strong>
+                                    You'd like someone to listen, and it isn't an emergency.
+                                </span>
+                            </li>
+                        </ul>
+
+                        <p class="checked-note">Numbers last checked in December 2026. Services can change, so confirm on each service's website if you're unsure.</p>
+                    </article>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="JS/main.js"></script>
+    <script src="JS/support.js"></script>
+</body>
+</html>

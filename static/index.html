@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | Helpline</title>
+ 
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="images/helpline logo.png" type="image/x-icon">
+</head>
+<body>
+    <div class="app">
+
+        <aside class="sidebar" id="sidebar">
+            <a href="index.html" class="brand">
+                <span class="brand-logo">
+                    <span class="brand-sprout"></span>
+                </span>
+                <span class="brand-name">Helpline</span>
+            </a>
+
+            <nav class="nav" aria-label="Main">
+                <a href="index.html" class="nav-link active" aria-current="page">
+                    <span class="icon icon-home"></span>
+                    Home
+                </a>
+                <a href="journal.html" class="nav-link">
+                    <span class="icon icon-book"></span>
+                    Journal
+                </a>
+                <a href="private-space.html" class="nav-link">
+                    <span class="icon icon-lock"></span>
+                    Private Space
+                </a>
+                <a href="#" class="nav-link">
+                    <span class="icon icon-headphones"></span>
+                    Sessions
+                </a>
+                <a href="support.html" class="nav-link">
+                    <span class="icon icon-lifebuoy"></span>
+                    Support
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="privacy-card">
+                    <p class="privacy-title">
+                        <span class="icon icon-shield"></span>
+                        Privacy first
+                    </p>
+                    <p class="privacy-text">No names, no profiles. Your writing stays on this device.</p>
+                </div>
+
+                <div class="identity">
+                    <span class="identity-avatar"></span>
+                    <span class="identity-name">Quiet Meadow</span>
+                </div>
+            </div>
+        </aside>
+
+        <div class="backdrop" id="backdrop"></div>
+
+        <div class="main">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+                        <span class="icon icon-menu"></span>
+                    </button>
+                    <p class="topbar-note">Your space is private · Anonymous session</p>
+                </div>
+
+                <div class="topbar-actions">
+                    <span class="status-pill">
+                        <span class="status-dot"></span>
+                        You're anonymous
+                    </span>
+                    <button type="button" class="theme-btn" id="themeBtn" aria-label="Switch to light theme">
+                        <span class="icon icon-sun"></span>
+                        <span class="icon icon-moon"></span>
+                    </button>
+                </div>
+            </header>
+
+            <main class="content">
+
+                <section class="hero">
+                    <div>
+                        <p class="eyebrow">
+                            <span class="icon icon-sparkle"></span>
+                            A quiet moment for you
+                        </p>
+                        <h1 class="hero-title">
+                            <span id="greeting">Good afternoon,</span>
+                            <span class="hero-sub">how are you, really?</span>
+                        </h1>
+                    </div>
+                    <p class="hero-note">You don't have to have the right words. Start wherever you are.</p>
+                </section>
+
+                <section class="grid grid-top">
+                    <article class="card card-journal">
+                        <span class="icon-box">
+                            <span class="icon icon-pencil"></span>
+                        </span>
+
+                        <div class="card-body">
+                            <p class="card-eyebrow">Anonymous journal</p>
+                            <h2 class="journal-title">Put down what you're carrying.</h2>
+                        </div>
+
+                        <div class="card-foot">
+                            <span>Your words stay with you</span>
+                            <a href="journal.html" class="arrow-btn" aria-label="Open the journal">
+                                <span class="icon icon-arrow"></span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="card card-navy card-support">
+                        <div class="card-head">
+                            <span class="icon-box">
+                                <span class="icon icon-headphones"></span>
+                            </span>
+                            <span class="online-pill">
+                                <span class="status-dot"></span>
+                                <span>14 listeners online</span>
+                            </span>
+                        </div>
+
+                        <p class="card-eyebrow">One-to-one support</p>
+                        <h2 class="support-title">Talk to someone who's here to listen.</h2>
+                        <p class="card-text">A private, anonymous conversation. No judgment, no advice unless you ask.</p>
+
+                        <a href="#" class="card-link card-link-ruled">
+                            Find a listener
+                            <span class="icon icon-arrow"></span>
+                        </a>
+                    </article>
+                </section>
+
+                <section class="grid grid-two">
+                    <article class="card card-navy card-small">
+                        <span class="icon-box icon-box-sm">
+                            <span class="icon icon-clock"></span>
+                        </span>
+                        <h3 class="small-title">Your break, on purpose</h3>
+                        <p class="card-text">Choose 5–20 minutes, take a breath, and get a gentle nudge when it's time to return.</p>
+                        <a href="#" class="card-link">
+                            Start a mindful break
+                            <span class="icon icon-arrow"></span>
+                        </a>
+                    </article>
+
+                    <article class="card card-navy card-small">
+                        <span class="icon-box icon-box-sm">
+                            <span class="icon icon-moon"></span>
+                        </span>
+                        <h3 class="small-title">Make room for rest</h3>
+                        <p class="card-text">Choose your bedtime and wind down with a gentle reminder while the page is open.</p>
+                        <a href="#" class="card-link">
+                            Set my bedtime
+                            <span class="icon icon-arrow"></span>
+                        </a>
+                    </article>
+                </section>
+
+                <section class="grid grid-three">
+                    <article class="card card-navy card-small">
+                        <span class="icon-box icon-box-sm">
+                            <span class="icon icon-wind"></span>
+                        </span>
+                        <h3 class="small-title">Breathe for a minute</h3>
+                        <p class="card-text">Follow a slow, steady rhythm until your shoulders drop.</p>
+                        <a href="private-space.html#breathing" class="card-link">
+                            Start breathing
+                            <span class="icon icon-arrow"></span>
+                        </a>
+                    </article>
+
+                    <article class="card card-navy card-small">
+                        <span class="icon-box icon-box-sm">
+                            <span class="icon icon-leaf"></span>
+                        </span>
+                        <h3 class="small-title">Ground yourself</h3>
+                        <p class="card-text">Name five things you can see and four you can touch, then keep going from there.</p>
+                        <a href="private-space.html#grounding" class="card-link">
+                            Try grounding
+                            <span class="icon icon-arrow"></span>
+                        </a>
+                    </article>
+
+                    <article class="card card-navy card-small">
+                        <span class="icon-box icon-box-sm">
+                            <span class="icon icon-lifebuoy"></span>
+                        </span>
+                        <h3 class="small-title">Need help right now?</h3>
+                        <p class="card-text">If you're in danger, contact your local emergency number straight away.</p>
+                        <a href="support.html" class="card-link">
+                            See support lines
+                            <span class="icon icon-arrow"></span>
+                        </a>
+                    </article>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="JS/main.js"></script>
+</body>
+</html>
