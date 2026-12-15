@@ -57,8 +57,17 @@ def error_page(message, link_url, link_text):
 
 # ---------- home ----------
 
+@app.route("/anonymous")
+def continue_anonymously():
+    session.clear()
+    session["anonymous"] = True
+    return redirect(url_for('home'))
+
 @app.route("/")
 def home():
+    if "pID" not in session and not session.get("anonymous"):
+        return redirect(url_for('login'))
+
     nickname = ""
     if "pID" in session:
         nickname = session["nickname"]
@@ -71,6 +80,13 @@ def home():
 
 
 # ---------- account: sign up, sign in, log out ----------
+
+@app.route("/login")
+def login():
+    return render_template("login.html",
+                           page_title="Sign in or sign up · Helpline",
+                           page_description="Save your Helpline space with an email and a nickname.",
+                           suggested_name=random_name())
 
 @app.route("/account")
 def account():
