@@ -37,7 +37,7 @@
                         <p>Sign in to your private space.</p>
                     </div>
 
-                    <form class="login-form" id="loginForm" action="{{ url_for('signin') }}" method="post">
+                    <form class="login-form" id="loginForm" action="/signin" method="POST">
                         <div class="inputs">
                             <label class="input-wrap">
                                 <span class="input-icon mail-icon"></span>
@@ -57,7 +57,7 @@
                             <a href="#" class="link">Forgot password?</a>
                         </div>
 
-                        <button type="submit" class="sign-in">Sign in</button>
+                        <input type="submit" value="Sign In" class="sign-in">
                     </form>
 
                     <div class="divider">
@@ -89,7 +89,7 @@
                         <p>No real name needed, just your own space.</p>
                     </div>
 
-                    <form class="login-form" id="createForm" action="{{ url_for('signup') }}" method="post">
+                    <form class="login-form" id="createForm" action="/signup" method="post">
                         <div class="inputs">
                             <label class="input-wrap">
                                 <span class="input-icon user-icon"></span>
@@ -114,7 +114,7 @@
                             <span>I agree to the <a href="#" class="link">Terms</a> and <a href="#" class="link">Privacy Policy</a></span>
                         </label>
 
-                        <button type="submit" class="sign-in">Create account</button>
+                        <input type="submit" value="Create Account" class="sign-in">
                     </form>
 
                     <div class="divider">
