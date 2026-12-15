@@ -1,13 +1,12 @@
 // Helpline scripts.
-// Runs on every page: the Flask templates (header.html / footer.html) and the
-// static prototypes in /static, so each part checks that its elements exist first.
+// Runs on every page (footer.html loads it), so each part checks that its elements exist first.
 
 
 // ---------- Theme toggle ----------
 // style.css switches colours with <html data-theme="light|dark">.
 // The choice is saved so it stays the same on every page (head.html reads it early).
 
-const themeButton = document.querySelector("#theme-toggle, #themeBtn");
+const themeButton = document.querySelector("#theme-toggle");
 
 function applyTheme(theme) {
     document.documentElement.dataset.theme = theme;
@@ -37,7 +36,7 @@ if (themeButton) {
 // Under 900px wide the sidebar slides in when .app has the menu-open class.
 
 const app = document.querySelector(".app");
-const menuOpenButton = document.querySelector("#menu-open, #menuBtn");
+const menuOpenButton = document.querySelector("#menu-open");
 const menuCloseButton = document.querySelector("#menu-close");
 const backdrop = document.querySelector("#backdrop");
 
@@ -88,7 +87,7 @@ if (cookieBanner && acceptCookies) {
 }
 
 
-// ---------- Greeting (static prototype home page) ----------
+// ---------- Greeting (home page) ----------
 
 const greeting = document.querySelector("#greeting");
 if (greeting) {
@@ -99,7 +98,7 @@ if (greeting) {
     } else if (hour < 18) {
         partOfDay = "afternoon";
     }
-    greeting.textContent = `Good ${partOfDay},`;
+    greeting.textContent = `Good ${partOfDay}`;
 }
 
 
@@ -113,9 +112,13 @@ async function getSessions(days) {
     const url = `/sessionsJSON?range=${days}`;
 
     const response = await fetch(url);
+    if (!response.ok) {
+        // Signed out in another tab, or the server had a problem: load the page the normal way
+        window.location.href = `/sessions?range=${days}`;
+        return;
+    }
 
     const result = await response.json();
-    console.log(result);
 
     let results = document.querySelector("#session-results");
     results.innerHTML = "";
@@ -190,7 +193,6 @@ if (rangeSelect) {
     document.querySelector("#range-submit").remove();
 
     rangeSelect.addEventListener("change", (event) => {
-        console.log("selected range: ", event.target.value);
         getSessions(event.target.value);
     });
 }

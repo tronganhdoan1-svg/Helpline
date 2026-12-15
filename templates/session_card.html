@@ -1,8 +1,9 @@
 {# One app session in a list. Expects `s` from describe() in main.py.
-   Same markup and classes as the cards in session.html and static/js/main.js. #}
+   static/js/main.js builds the same markup when the "Show" filter changes. #}
 <article class="session-card{% if s.active %} is-active{% endif %}">
     <h3><a href="/sessions/{{ s.sID }}">{{ s.app }}</a></h3>
-    <p class="time"><time datetime="{{ s.start.isoformat() }}">{{ s.start|day_clock }}</time></p>
+    <p class="time">{{ s.start_text }}</p>
     <p>Planned {{ s.planned_minutes }} min · Used {{ s.used_minutes }} min</p>
     <p class="status">{{ s.status }}</p>
+    <a href="/sessions/{{ s.sID }}/delete" class="delete-link" aria-label="Delete {{ s.app }} session from {{ s.start_text }}">Delete</a>
 </article>

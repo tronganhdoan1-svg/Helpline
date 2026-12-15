@@ -3,13 +3,35 @@ import os
 import random, time
 from dotenv import load_dotenv
 from flask import Flask, session, request, render_template, jsonify, url_for, redirect
+from werkzeug.security import generate_password_hash, check_password_hash
 
 load_dotenv()
 
 app = Flask(__name__)
 
 app.config['SECRET_KEY'] = os.getenv('SECRET_KEY')
-ANONYMOUS_TIMEOUT = 30 * 60
+ANONYMOUS_TIMEOUT = 30 * 60  # seconds an anonymous visit lasts without any activity
+
+
+@app.before_request
+def expire_anonymous():
+    """End an anonymous visit after ANONYMOUS_TIMEOUT seconds of no activity."""
+    if session.get("anonymous"):
+        if time.time() - session.get("last_seen", 0) > ANONYMOUS_TIMEOUT:
+            session.clear()
+        else:
+            session["last_seen"] = time.time()
+
+
+@app.context_processor
+def identity():
+    """header.html needs these on every page, including error pages, so they are
+    added here once instead of in every render_template call."""
+    return {
+        "nickname": session.get("nickname", ""),
+        "signed_in": "pID" in session,
+        "anonymous": bool(session.get("anonymous")),
+    }
 
 
 # ---------- database ----------
@@ -79,10 +101,35 @@ def home():
                            nickname=session.get("nickname", ""))
 
 
+@app.route("/private-space")
+def private_space():
+    if "pID" not in session:
+        return not_allowed()
+
+    return render_template("private_space.html",
+                           page_title="Private space · Helpline",
+                           page_description="Breathing, ambient sound, a meditation timer and grounding, all in your browser.",
+                           active="private-space",
+                           scripts=["private-space.js"])
+
+
+# Support lines are open to everyone, signed in or not: nobody should have to
+# make an account to find a crisis number.
+@app.route("/support")
+def support():
+    return render_template("support.html",
+                           page_title="Support · Helpline",
+                           page_description="Free, confidential crisis and support lines, and the people you can reach out to.",
+                           active="support",
+                           scripts=["support.js"])
+
+
 # ---------- account: sign up, sign in, log out ----------
 
 @app.route("/login")
 def login():
+    if "pID" in session:
+        return redirect(url_for('home'))
     return render_template("login.html",
                            page_title="Sign in or sign up · Helpline",
                            page_description="Save your Helpline space with an email and a nickname.",
@@ -98,12 +145,19 @@ def account():
 
 @app.route("/signup", methods=["POST"])
 def signup():
-    nickname = request.form.get('nickname')
-    email = request.form.get('email')
-    password = request.form.get('password')
+    nickname = (request.form.get('nickname') or "").strip()
+    email = (request.form.get('email') or "").strip()
+    password = request.form.get('password') or ""
     DOB = request.form.get('DOB')
     if DOB == "":
         DOB = None
+
+    # The browser checks these too, but a form can be sent without a browser
+    if email == "" or len(password) < 8:
+        return error_page("Please give an email and a password of at least 8 characters.",
+                          "/account", "Back to sign up")
+    if nickname == "":
+        nickname = session.get("nickname") or random_name()
 
     conn = get_connection()
     cursor = conn.cursor(dictionary=True)
@@ -121,46 +175,57 @@ def signup():
         return error_page("That email already has an account. Try signing in instead.",
                           "/account", "Back to sign in")
 
+    # Only a hash of the password is stored, never the password itself
     cursor.execute('''
         INSERT INTO `Person` (nickname, email, password, DOB)
         VALUES (%s, %s, %s, %s)
-        ''', (nickname, email, password, DOB))
+        ''', (nickname, email, generate_password_hash(password), DOB))
     conn.commit()
-
-    # Read the new row back so we know its pID
-    cursor.execute('''
-        SELECT `pID`, `nickname`, `email`, `role` FROM `Person`
-        WHERE `email` = %s
-        ''', (email,))
-    row = cursor.fetchone()
+    pID = cursor.lastrowid
 
     cursor.close()
     conn.close()
 
-    session["pID"] = row["pID"]
-    session["nickname"] = row["nickname"]
-    session["email"] = row["email"]
-    session["role"] = row["role"]
+    session.clear()  # leaves anonymous mode, if they were in it
+    session["pID"] = pID
+    session["nickname"] = nickname
+    session["email"] = email
+    session["role"] = 0
     return redirect(url_for('home'))
 
 
 @app.route("/signin", methods=["POST"])
 def signin():
-    email = request.form.get('email')
-    password = request.form.get('password')
+    email = (request.form.get('email') or "").strip()
+    password = request.form.get('password') or ""
 
     conn = get_connection()
     cursor = conn.cursor(dictionary=True)
     cursor.execute('''
-        SELECT `pID`, `nickname`, `email`, `role` FROM `Person`
-        WHERE `email` = %s AND `password` = %s
-        ''', (email, password))
+        SELECT `pID`, `nickname`, `email`, `role`, `password` FROM `Person`
+        WHERE `email` = %s
+        ''', (email,))
     row = cursor.fetchone()
+
+    ok = False
+    if row:
+        if check_password_hash(row["password"], password):
+            ok = True
+        elif row["password"] == password:
+            # An older account saved before passwords were hashed (like the sample
+            # data in helpline.sql): let them in and store the hash from now on.
+            ok = True
+            cursor.execute('''
+                UPDATE `Person` SET `password` = %s
+                WHERE `pID` = %s
+                ''', (generate_password_hash(password), row["pID"]))
+            conn.commit()
 
     cursor.close()
     conn.close()
 
-    if row:
+    if ok:
+        session.clear()
         session["pID"] = row["pID"]
         session["nickname"] = row["nickname"]
         session["email"] = row["email"]
@@ -200,8 +265,8 @@ def journal():
                            page_title="Journal · Helpline",
                            page_description="An anonymous journal. Put down what you're carrying.",
                            active="journal",
-                           nickname=session["nickname"],
-                           entries=entries)
+                           entries=entries,
+                           scripts=["journal.js"])
 
 
 @app.route("/process-journal", methods=["POST"])
@@ -209,7 +274,9 @@ def process_journal():
     if "pID" not in session:
         return not_allowed()
 
-    body = request.form.get('body')
+    body = (request.form.get('body') or "").strip()
+    if body == "":
+        return redirect(url_for('journal'))
 
     conn = get_connection()
     cursor = conn.cursor()
@@ -266,6 +333,8 @@ def get_bedtime():
     cursor.close()
     conn.close()
 
+    if not row:
+        return None  # the account was removed while they were signed in
     return row["bedtime"]
 
 
@@ -359,7 +428,7 @@ def sessions():
 @app.route("/sessionsJSON")
 def sessions_json():
     if "pID" not in session:
-        return jsonify([])
+        return jsonify([]), 401  # main.js then reloads the page, which asks them to sign in
 
     rows = get_sessions(get_range())
     return jsonify(rows)
@@ -417,30 +486,27 @@ def process_session():
     if "pID" not in session:
         return not_allowed()
 
-    app_name = request.form.get('app')
+    app_name = (request.form.get('app') or "").strip()
     planned = request.form.get('duration')
 
+    # Same choices as the <select> in add_session.html
+    if app_name == "" or planned not in ("5", "10", "15", "20", "30", "45", "60"):
+        return error_page("Please name the app and pick how long you plan to stay.",
+                          "/add", "Back to the form")
+
     conn = get_connection()
-    cursor = conn.cursor(dictionary=True)
+    cursor = conn.cursor()
     cursor.execute('''
         INSERT INTO `AppSession` (pID, app, planned_minutes)
         VALUES (%s, %s, %s)
-        ''', (session["pID"], app_name, planned))
+        ''', (session["pID"], app_name, int(planned)))
     conn.commit()
-
-    # The newest session for this person is the one we just added
-    cursor.execute('''
-        SELECT `sID` FROM `AppSession`
-        WHERE `pID` = %s
-        ORDER BY `sID` DESC
-        ''', (session["pID"],))
-    rows = cursor.fetchall()
-    newest = rows[0]
+    sID = cursor.lastrowid  # the id MySQL gave the new row
 
     cursor.close()
     conn.close()
 
-    return redirect("/sessions/" + str(newest["sID"]))
+    return redirect("/sessions/" + str(sID))
 
 
 @app.route("/sessions/<sID>/end", methods=["POST"])

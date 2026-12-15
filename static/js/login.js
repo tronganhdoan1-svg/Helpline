@@ -16,15 +16,22 @@ setTimeout(function () {
 
 
 // ---------- light / dark theme ----------
+// Saved under the same key as main.js, so the choice carries over to the app.
+
+function setTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    themeToggle.checked = theme === 'light';
+    themeToggle.setAttribute('aria-label', theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+}
+
+setTheme(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
 
 themeToggle.addEventListener('change', function () {
-    if (themeToggle.checked) {
-        root.setAttribute('data-theme', 'light');
-        themeToggle.setAttribute('aria-label', 'Switch to dark theme');
-    } else {
-        root.setAttribute('data-theme', 'dark');
-        themeToggle.setAttribute('aria-label', 'Switch to light theme');
-    }
+    var theme = themeToggle.checked ? 'light' : 'dark';
+    setTheme(theme);
+    try {
+        localStorage.setItem('helpline-theme', theme);
+    } catch (error) {}
 });
 
 

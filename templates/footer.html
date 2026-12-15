@@ -6,6 +6,10 @@
         </footer>
     </div><!-- /.main -->
 </div><!-- /.app -->
-<script src="/static/js/main.js"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{# A page that needs its own script passes scripts=["journal.js"] from main.py #}
+{% for script in scripts or [] %}
+<script src="{{ url_for('static', filename='js/' + script) }}"></script>
+{% endfor %}
 </body>
 </html>

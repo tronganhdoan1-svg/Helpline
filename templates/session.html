@@ -35,13 +35,7 @@
         {% if sessions %}
             <p class="summary">Sessions: {{ count }} · {{ total_minutes }} min in apps</p>
             {% for s in sessions %}
-            <article class="session-card{% if s.active %} is-active{% endif %}">
-                <h3><a href="/sessions/{{ s.sID }}">{{ s.app }}</a></h3>
-                <p class="time">{{ s.start_text }}</p>
-                <p>Planned {{ s.planned_minutes }} min · Used {{ s.used_minutes }} min</p>
-                <p class="status">{{ s.status }}</p>
-                <a href="/sessions/{{ s.sID }}/delete" class="delete-link" aria-label="Delete {{ s.app }} session from {{ s.start_text }}">Delete</a>
-            </article>
+            {% include "session_card.html" %}
             {% endfor %}
         {% else %}
             <p class="empty-note">No app sessions here yet. Start one before you open an app, and it shows up here.</p>

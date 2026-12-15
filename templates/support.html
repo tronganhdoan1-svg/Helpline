@@ -1,0 +1,133 @@
+{% include "head.html" %}
+{% include "header.html" %}
+<main class="content">
+
+    <section class="hero">
+        <div>
+            <p class="eyebrow">
+                <span class="icon icon-lifebuoy"></span>
+                Support
+            </p>
+            <h1 class="hero-title">
+                <span>You don't have to</span>
+                <span class="hero-sub">handle this alone.</span>
+            </h1>
+        </div>
+        <p class="hero-note">Free, confidential lines you can reach any time. Choose your country to see the right numbers.</p>
+    </section>
+
+    <section class="emergency-card" aria-labelledby="emergencyTitle">
+        <span class="emergency-icon">
+            <span class="icon icon-alert"></span>
+        </span>
+        <div class="emergency-text">
+            <h2 class="emergency-title" id="emergencyTitle">In immediate danger?</h2>
+            <p id="emergencyDesc">If you or someone else could get hurt, call emergency services now.</p>
+        </div>
+        <div class="emergency-actions" id="emergencyActions">
+            <a class="emergency-call" id="emergencyCall" href="tel:911">
+                <span class="icon icon-phone"></span>
+                Call <span id="emergencyNumber">911</span>
+            </a>
+            <button type="button" class="copy-btn" id="emergencyCopy" data-copy="911" aria-label="Copy 911">
+                <span class="icon icon-copy"></span>
+            </button>
+        </div>
+    </section>
+
+    <div class="region-row">
+        <p class="region-label" id="regionLabel">Showing support lines for</p>
+        <div class="chips" role="radiogroup" aria-labelledby="regionLabel">
+            <label class="chip">
+                <input type="radio" name="region" value="ca">
+                <span>Canada</span>
+            </label>
+            <label class="chip">
+                <input type="radio" name="region" value="us">
+                <span>United States</span>
+            </label>
+            <label class="chip">
+                <input type="radio" name="region" value="uk">
+                <span>United Kingdom</span>
+            </label>
+            <label class="chip">
+                <input type="radio" name="region" value="au">
+                <span>Australia</span>
+            </label>
+            <label class="chip">
+                <input type="radio" name="region" value="other">
+                <span>Somewhere else</span>
+            </label>
+        </div>
+    </div>
+
+    <section class="lines-grid" id="linesGrid" aria-live="polite"></section>
+
+    <section class="grid support-grid-bottom">
+
+        <article class="card card-navy people-card">
+            <div class="section-head">
+                <span class="icon-box">
+                    <span class="icon icon-user-plus"></span>
+                </span>
+                <div>
+                    <p class="card-eyebrow">My people</p>
+                    <h2 class="section-title">Who you can reach out to</h2>
+                </div>
+            </div>
+
+            <p class="card-text people-intro">Add people you trust, like a friend, family member or doctor. They're saved only on this device, and nobody is ever contacted for you.</p>
+
+            <ul class="people-list" id="peopleList"></ul>
+            <p class="people-empty" id="peopleEmpty">No one added yet.</p>
+
+            <form class="people-form" id="peopleForm">
+                <div class="people-fields">
+                    <input type="text" class="field-input" name="name" placeholder="Name" aria-label="Name" maxlength="40" autocomplete="off" required>
+                    <input type="text" class="field-input" name="relation" placeholder="Who they are (optional)" aria-label="Who they are, optional" maxlength="40" autocomplete="off">
+                    <input type="tel" class="field-input" name="phone" placeholder="Phone number" aria-label="Phone number" maxlength="30" pattern="[\d\s+\(\)\.\-]{3,}" title="Use numbers, spaces, + ( ) - or ." autocomplete="off" required>
+                </div>
+                <button type="submit" class="primary-btn">Add contact</button>
+            </form>
+        </article>
+
+        <article class="card card-navy guide-card">
+            <div class="section-head">
+                <span class="icon-box">
+                    <span class="icon icon-sparkle"></span>
+                </span>
+                <div>
+                    <p class="card-eyebrow">Not sure who to call?</p>
+                    <h2 class="section-title">A quick guide</h2>
+                </div>
+            </div>
+
+            <ul class="guide-list">
+                <li>
+                    <span class="guide-dot guide-dot-alert"></span>
+                    <span>
+                        <strong>Call <span class="guide-emergency">911</span></strong>
+                        Someone is hurt or in danger, or you can't keep yourself safe right now.
+                    </span>
+                </li>
+                <li>
+                    <span class="guide-dot"></span>
+                    <span>
+                        <strong>Call or text a crisis line</strong>
+                        Your thoughts feel too heavy to carry, or you're worried about someone else.
+                    </span>
+                </li>
+                <li>
+                    <span class="guide-dot guide-dot-calm"></span>
+                    <span>
+                        <strong>Talk to a Helpline listener</strong>
+                        You'd like someone to listen, and it isn't an emergency.
+                    </span>
+                </li>
+            </ul>
+
+            <p class="checked-note">Numbers last checked in December 2026. Services can change, so confirm on each service's website if you're unsure.</p>
+        </article>
+    </section>
+</main>
+{% include "footer.html" %}

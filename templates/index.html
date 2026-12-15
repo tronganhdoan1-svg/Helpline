@@ -8,7 +8,7 @@
                 A quiet moment for you
             </p>
             <h1 class="hero-title">
-                <span>Hello{% if nickname %}, {{ nickname }}{% endif %}.</span>
+                <span><span id="greeting">Hello</span>{% if nickname %}, {{ nickname }}{% endif %}.</span>
                 <span class="hero-sub">How are you, really?</span>
             </h1>
         </div>
@@ -70,29 +70,49 @@
                 <span class="icon icon-lock"></span>
             </span>
             <h3 class="small-title">Private space</h3>
-            <p class="card-text">Write freely. No prompts, no pressure.</p>
-            <a href="/journal" class="card-link">
-                Start writing
+            <p class="card-text">Calm sounds, a meditation timer and a few quiet minutes just for you.</p>
+            <a href="/private-space" class="card-link">
+                Open my private space
                 <span class="icon icon-arrow"></span>
             </a>
         </article>
     </section>
 
-    <section class="grid grid-two" aria-label="Small reminders">
+    <section class="grid grid-three" aria-label="Quick ways to feel better">
         <article class="card card-navy card-small">
             <span class="icon-box icon-box-sm">
                 <span class="icon icon-wind"></span>
             </span>
-            <h3 class="small-title">One-minute reset</h3>
-            <p class="card-text">Breathe in for four, out for six.</p>
+            <h3 class="small-title">Breathe for a minute</h3>
+            <p class="card-text">Follow a slow, steady rhythm until your shoulders drop.</p>
+            <a href="/private-space#breathing" class="card-link">
+                Start breathing
+                <span class="icon icon-arrow"></span>
+            </a>
         </article>
 
         <article class="card card-navy card-small">
             <span class="icon-box icon-box-sm">
-                <span class="icon icon-heart"></span>
+                <span class="icon icon-leaf"></span>
             </span>
-            <h3 class="small-title">A gentle reminder</h3>
-            <p class="card-text">You are allowed to take this slowly.</p>
+            <h3 class="small-title">Ground yourself</h3>
+            <p class="card-text">Name five things you can see and four you can touch, then keep going from there.</p>
+            <a href="/private-space#grounding" class="card-link">
+                Try grounding
+                <span class="icon icon-arrow"></span>
+            </a>
+        </article>
+
+        <article class="card card-navy card-small">
+            <span class="icon-box icon-box-sm">
+                <span class="icon icon-lifebuoy"></span>
+            </span>
+            <h3 class="small-title">Need help right now?</h3>
+            <p class="card-text">If you're in danger, contact your local emergency number straight away.</p>
+            <a href="/support" class="card-link">
+                See support lines
+                <span class="icon icon-arrow"></span>
+            </a>
         </article>
     </section>
 </main>

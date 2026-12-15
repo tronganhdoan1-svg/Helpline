@@ -14,14 +14,27 @@
 
     <div class="journal-layout">
         <section class="card card-navy editor-card" aria-labelledby="journal-title">
-            <form action="/process-journal" method="POST" class="editor">
+            <form action="/process-journal" method="POST" class="editor" id="entryForm">
                 <div class="editor-head">
-                    <label for="body" class="editor-date">Today's entry</label>
+                    <label for="entryBody" class="editor-date" id="todayDate">Today's entry</label>
+                    <p class="save-status" id="saveStatus" aria-live="polite"></p>
                 </div>
-                <textarea id="body" name="body" class="entry-body" rows="8" maxlength="5000" placeholder="Start wherever you are…" required></textarea>
+
+                <div class="prompt">
+                    <div>
+                        <p class="prompt-label">Not sure where to start?</p>
+                        <p class="prompt-text" id="promptText">What's taking up the most space in your mind right now?</p>
+                    </div>
+                    <button type="button" class="prompt-btn" id="promptBtn" aria-label="Show another prompt">
+                        <span class="icon icon-refresh"></span>
+                    </button>
+                </div>
+
+                <textarea id="entryBody" name="body" class="entry-body" rows="8" maxlength="5000" placeholder="Start wherever you are…" required></textarea>
                 <div class="editor-foot">
-                    <p class="word-count">Up to 5000 characters</p>
+                    <p class="word-count" id="wordCount">0 words · up to 5000 characters</p>
                     <div class="editor-actions">
+                        <button type="button" class="ghost-btn" id="clearBtn">Clear</button>
                         <input type="submit" value="Save entry" class="primary-btn">
                     </div>
                 </div>
@@ -31,6 +44,7 @@
         <section class="card card-navy entries-card" aria-labelledby="entries-title">
             <div class="entries-head">
                 <h2 class="entries-title" id="entries-title">Past entries</h2>
+                <span class="online-pill">{{ entries|length }}</span>
             </div>
 
             {% if entries %}
