@@ -5,9 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign in | Helpline</title>
 
-   
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
-    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
 </head>
 <body>
     <div class="room">
@@ -38,7 +37,7 @@
                         <p>Sign in to your private space.</p>
                     </div>
 
-                    <form class="login-form" id="loginForm">
+                    <form class="login-form" id="loginForm" action="{{ url_for('signin') }}" method="post">
                         <div class="inputs">
                             <label class="input-wrap">
                                 <span class="input-icon mail-icon"></span>
@@ -90,11 +89,11 @@
                         <p>No real name needed, just your own space.</p>
                     </div>
 
-                    <form class="login-form" id="createForm">
+                    <form class="login-form" id="createForm" action="{{ url_for('signup') }}" method="post">
                         <div class="inputs">
                             <label class="input-wrap">
                                 <span class="input-icon user-icon"></span>
-                                <input type="text" name="nickname" placeholder="Nickname (optional)" aria-label="Nickname, optional" autocomplete="nickname" maxlength="30">
+                                <input type="text" name="nickname" value="{{ suggested_name }}" placeholder="Nickname" aria-label="Nickname" autocomplete="nickname" maxlength="30">
                             </label>
                             <label class="input-wrap">
                                 <span class="input-icon mail-icon"></span>
@@ -137,7 +136,7 @@
 
                     <div class="login-footer">
                         <p>Already have an account? <a href="#sign-in" class="link">Sign in</a></p>
-                        <a href="index.html" class="link">Continue anonymously</a>
+                        <a href="{{ url_for('continue_anonymously') }}" class="link">Continue anonymously</a>
                     </div>
                 </div>
             </section>
@@ -145,6 +144,6 @@
 
     </div>
 
-    <script src="js/login.js"></script>
+    <script src="{{ url_for('static', filename='js/login.js') }}"></script>
 </body>
 </html>

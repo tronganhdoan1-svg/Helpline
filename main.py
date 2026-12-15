@@ -1,6 +1,6 @@
 import mysql.connector
 import os
-import random
+import random, time
 from dotenv import load_dotenv
 from flask import Flask, session, request, render_template, jsonify, url_for, redirect
 
@@ -9,6 +9,7 @@ load_dotenv()
 app = Flask(__name__)
 
 app.config['SECRET_KEY'] = os.getenv('SECRET_KEY')
+ANONYMOUS_TIMEOUT = 30 * 60
 
 
 # ---------- database ----------
@@ -60,7 +61,10 @@ def error_page(message, link_url, link_text):
 @app.route("/anonymous")
 def continue_anonymously():
     session.clear()
+    session.permanent = False          # cookie dies when the browser closes
     session["anonymous"] = True
+    session["nickname"] = random_name()
+    session["last_seen"] = time.time()
     return redirect(url_for('home'))
 
 @app.route("/")
@@ -68,15 +72,11 @@ def home():
     if "pID" not in session and not session.get("anonymous"):
         return redirect(url_for('login'))
 
-    nickname = ""
-    if "pID" in session:
-        nickname = session["nickname"]
-
     return render_template("index.html",
                            page_title="Helpline",
                            page_description="Wellness app Helpline. We're here to help you deal with burnout and be free of distractors.",
                            active="home",
-                           nickname=nickname)
+                           nickname=session.get("nickname", ""))
 
 
 # ---------- account: sign up, sign in, log out ----------
