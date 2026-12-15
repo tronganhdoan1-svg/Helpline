@@ -299,7 +299,7 @@ function buildLine(line) {
         const iconBox = makeElement('span', 'icon-box icon-box-sm');
         iconBox.append(makeIcon(methodIcons[contact.type]));
 
-        const text = makeElement('span', 'method-text');
+        const text = makeElement('span', 'method-info');
         text.append(
             makeElement('span', 'method-label', methodLabels[contact.type]),
             makeElement('span', 'method-value', contact.value)
@@ -344,7 +344,7 @@ function buildElsewhere() {
     const iconBox = makeElement('span', 'icon-box icon-box-sm');
     iconBox.append(makeIcon('icon-globe'));
 
-    const text = makeElement('span', 'method-text');
+    const text = makeElement('span', 'method-info');
     text.append(
         makeElement('span', 'method-label', 'Directory'),
         makeElement('span', 'method-value', 'iasp.info/crisis-centres')

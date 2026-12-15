@@ -605,7 +605,7 @@ button:focus-visible {
     color: #13261f;
 }
 
-.hero-title span {
+.hero-title > span {
     display: block;
 }
 
@@ -2487,7 +2487,7 @@ button:focus-visible {
     border: 1px solid rgba(19, 41, 58, 0.14);
 }
 
-.method-text {
+.method-info {
     flex: 1;
     min-width: 0;
     display: flex;
