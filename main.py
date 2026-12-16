@@ -528,6 +528,66 @@ def end_session(sID):
     return redirect("/sessions/" + sID)
 
 
+# Edit works like the course's /edit/<person_id> + /process-edit:
+# a form filled in with the current values, then a POST with the id in a hidden input.
+
+@app.route("/sessions/<sID>/edit")
+def edit_session(sID):
+    if "pID" not in session:
+        return not_allowed()
+
+    conn = get_connection()
+    cursor = conn.cursor(dictionary=True)
+    cursor.execute('''
+        SELECT `sID`, `app`, `planned_minutes`
+        FROM `AppSession`
+        WHERE `sID` = %s AND `pID` = %s
+        ''', (sID, session["pID"]))
+    s = cursor.fetchone()
+
+    cursor.close()
+    conn.close()
+
+    if not s:
+        return error_page("We couldn't find that app session.", "/sessions", "Back to your sessions")
+
+    return render_template("edit_session.html",
+                           page_title="Edit this app session · Helpline",
+                           page_description="Change the app or the planned minutes of one of your app sessions.",
+                           active="sessions",
+                           nickname=session["nickname"],
+                           s=s)
+
+
+@app.route("/process-edit-session", methods=["POST"])
+def process_edit_session():
+    if "pID" not in session:
+        return not_allowed()
+
+    sID = request.form.get('sID')
+    app_name = (request.form.get('app') or "").strip()
+    planned = request.form.get('duration')
+
+    # Same checks as /process-session
+    if app_name == "" or planned not in ("5", "10", "15", "20", "30", "45", "60"):
+        return error_page("Please name the app and pick how long you plan to stay.",
+                          "/sessions/" + str(sID) + "/edit", "Back to the form")
+
+    # `pID` in the WHERE means people can only edit their own sessions
+    conn = get_connection()
+    cursor = conn.cursor()
+    cursor.execute('''
+        UPDATE `AppSession` SET `app` = %s, `planned_minutes` = %s
+        WHERE `sID` = %s AND `pID` = %s
+        ''', (app_name, int(planned), sID, session["pID"]))
+    conn.commit()
+
+    cursor.close()
+    conn.close()
+
+    return redirect("/sessions/" + str(sID))
+
+
 # Delete works like the course's /delete/<person_id> + /confirm-delete:
 # a page that asks "are you sure?", then a POST form with the id in a hidden input.
 

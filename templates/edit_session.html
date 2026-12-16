@@ -1,0 +1,46 @@
+{% include "head.html" %}
+{% include "header.html" %}
+<main class="content content-narrow">
+    <p><a href="/sessions/{{ s.sID }}" class="back-link"><span class="icon icon-arrow"></span> Back to this session</a></p>
+
+    <section class="page-head">
+        <div>
+            <p class="eyebrow">
+                <span class="icon icon-pencil"></span>
+                Edit app session
+            </p>
+            <h1 class="page-title">Edit {{ s.app }}</h1>
+            <p class="page-sub">Fix the app name or change how long you planned to stay.</p>
+        </div>
+    </section>
+
+    <section class="card card-navy panel">
+        <form action="/process-edit-session" method="POST" class="form session-form">
+            <input type="hidden" name="sID" value="{{ s.sID }}">
+
+            <div class="field">
+                <label for="app" class="field-label">Which app?</label>
+                <input type="text" id="app" name="app" class="field-input" maxlength="50" value="{{ s.app }}" required>
+            </div>
+
+            <div class="field">
+                <label for="duration" class="field-label">How long did you plan to stay?</label>
+                <select id="duration" name="duration" class="field-input">
+                    <option value="5" {% if s.planned_minutes == 5 %}selected{% endif %}>5 minutes</option>
+                    <option value="10" {% if s.planned_minutes == 10 %}selected{% endif %}>10 minutes</option>
+                    <option value="15" {% if s.planned_minutes == 15 %}selected{% endif %}>15 minutes</option>
+                    <option value="20" {% if s.planned_minutes == 20 %}selected{% endif %}>20 minutes</option>
+                    <option value="30" {% if s.planned_minutes == 30 %}selected{% endif %}>30 minutes</option>
+                    <option value="45" {% if s.planned_minutes == 45 %}selected{% endif %}>45 minutes</option>
+                    <option value="60" {% if s.planned_minutes == 60 %}selected{% endif %}>60 minutes</option>
+                </select>
+            </div>
+
+            <div class="button-row">
+                <input type="submit" value="Save changes" class="primary-btn">
+                <a href="/sessions/{{ s.sID }}" class="ghost-btn">Cancel</a>
+            </div>
+        </form>
+    </section>
+</main>
+{% include "footer.html" %}

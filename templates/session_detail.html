@@ -41,6 +41,10 @@
                 <input type="submit" value="I'm done with {{ s.app }}" class="primary-btn">
             </form>
             {% endif %}
+            <a href="/sessions/{{ s.sID }}/edit" class="ghost-btn">
+                <span class="icon icon-pencil"></span>
+                Edit this session
+            </a>
             <a href="/sessions/{{ s.sID }}/delete" class="delete-btn">
                 <span class="icon icon-trash"></span>
                 Delete this session
